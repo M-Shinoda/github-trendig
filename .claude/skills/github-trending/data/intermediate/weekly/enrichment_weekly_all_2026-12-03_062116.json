@@ -1,0 +1,77 @@
+{
+  "backnotprop/plannotator": {
+    "overview": "Plannotatorは、Claude CodeやCodex、Gemini CLI、OpenCodeなどのAIコーディングエージェントが提示する計画やコード変更をブラウザ上でレビューできるローカルツールです。プランやdiff、GitHub/GitLabのPR・MRに注釈・コメントをつけて構造化フィードバックとしてエージェントに返すことができ、チームでの共有や進捗確認もできます。",
+    "highlights": "・BunとTypeScriptで構築され、単一ファイルHTMLにバンドルされた軽量なレビューUIをローカルで起動\n・「Plannotator Inbox」でエージェントからの質問やファイルに返信でき、大きなdiffを章立てして要点から確認できるガイド付きレビュー機能を搭載\n・SSHやdevcontainer経由の利用、SHA256チェックサムやSLSA provenance、SBOM公開など、セキュリティ・リモート利用面にも配慮",
+    "usage_ideas": "複数のAIコーディングエージェントを使い分けるチームが、計画段階から変更内容をレビューし、承認フローやコメントのやり取りを一元化するのに向いています。ObsidianやNotion、VS Codeとの連携もあり、既存の開発・ドキュメント管理フローへの組み込みが期待できます。"
+  },
+  "google-labs-code/stitch-skills": {
+    "overview": "stitch-skillsは、GoogleのデザインツールStitch向けのMCPサーバーと連携するエージェントスキル集です。デザインの生成やデザインシステムの作成、既存コードやWebアプリからのデザイン抽出、React/React Native/shadcn/uiなどへのコード生成まで、16個のスキルを3つのプラグインバンドルにまとめています。",
+    "highlights": "・Agent Skillsのオープン標準(SKILL.md、scripts/、resources/、examples/)に準拠した構成\n・Stitch MCPサーバー(Stitch APIキーが必要)に依存し、Antigravity、Claude Code、Codex、Cursor、GitHub Copilot/VS Code、OpenCodeなど複数のエージェントに対応\n・スキル同士が連携する設計で、例えば「コード→デザイン」変換は抽出・アップロード用スキルを内部で呼び出す",
+    "usage_ideas": "デザインツールとコーディングエージェントを繋ぎ、デザインカンプから直接Reactコンポーネントやダッシュボードを生成するワークフローに使えます。既存のWebアプリのUIをStitchに取り込んでデザインシステム化し、チームでの再利用を進める用途も考えられます。"
+  },
+  "GoogleChrome/modern-web-guidance-src": {
+    "overview": "Modern Web Guidanceは、コーディングエージェントに最新のWebプラットフォームの知識やベストプラクティス、ブラウザ互換性情報を与えるためのスキル集のソースリポジトリです。約277のモダンなWeb機能と209の実践的なユースケースガイドをCLI経由で検索・取得できます。",
+    "highlights": "・`npx modern-web-guidance@latest`で利用できるCLIがinstall/search/retrieve/legacy-scanコマンドを提供し、既存コードベースの古いパターンも検出可能\n・アクセシビリティ、CSS、フォーム、パフォーマンス、セキュリティ、PWAなど広範な分野をカバーし、Google Chromeチームが監修\n・Node.js 22+・TypeScript・pnpm・oxlintという現代的な構成で、Web標準の知識をエージェントに継続的に供給する仕組み",
+    "usage_ideas": "Claude CodeやCopilotなどのAIコーディングエージェントに組み込み、古いAPIやアンチパターンを自動検出させたり、最新のWeb標準に沿った実装を提案させる用途に活用できます。社内のフロントエンド開発ガイドラインの自動チェックツールとしても応用できそうです。"
+  },
+  "n8n-io/nod": {
+    "overview": "Nodはn8nが開発したオープンソースのパーソナルAIエージェントで、ユーザー自身のマシン上で動作し、専用の「自分のコンピュータ」を持って請求書処理や電話対応、トライアル解約などの実務を代行します。実際の行動を起こす前にユーザーの承認を求める仕組みを備え、モデルプロバイダーも自由に選べます。",
+    "highlights": "・Gmail、Calendar、Slack、Notionなどと連携し、送信前に返信案を提示するなど「承認してから実行」の安全設計\n・パスワードやカード情報をモデルに晒さずにWebサイト入力できる「Vault」機能や、全操作のログ記録・コスト管理機能を搭載\n・TypeScript/Node.js 24製で、Dockerによるサンドボックス化されたワークスペースとChromiumブラウザを使い、Electronアプリとしても動作",
+    "usage_ideas": "請求書確認や解約代行、日次の面談ブリーフ作成など、繰り返しの事務作業を自動化しつつ人の承認を介在させたい個人・スモールビジネス向けの用途に適しています。OpenAI・Anthropic・Gemini・ローカルLLMなど多様なモデルに対応するため、自前のAI基盤と組み合わせた運用も可能です。"
+  },
+  "alibaba/open-code-review": {
+    "overview": "Open Code Reviewは、Alibaba社内での運用実績をもとにオープンソース化されたAIコードレビューCLIです。Gitの差分を読み取り、決定的なパイプライン処理とツール利用可能なLLMエージェントを組み合わせて、行単位の精度でレビューコメントを生成します。",
+    "highlights": "・ファイル選定やコメント配置、リフレクションなどの決定的処理とLLMエージェントを組み合わせたハイブリッド構成で、精度とトークン効率を両立\n・NullPointerException、スレッド安全性、XSS、SQLインジェクションなどを検出する多言語対応ルールセットを内蔵\n・Claude CodeやCodex、Cursorなどのエージェント・スキル基盤と統合でき、CI/CDやセッション再開、OpenTelemetryによる計測にも対応",
+    "usage_ideas": "CIパイプラインに組み込んでPRごとの自動レビューを行ったり、未知のコードベースを`ocr scan`で全体監査する用途に向いています。Claude Codeなどのホスト側エージェントにレビューを委任する「delegation mode」もあり、既存のAI開発ワークフローへの統合がしやすい点が特徴です。"
+  },
+  "mvanhorn/last30days-skill": {
+    "overview": "last30days-skillは、Reddit、X、YouTube、TikTok、Hacker News、Polymarketなど20以上のソースを横断して直近30日分の話題を調査し、エンゲージメント(いいね数や閲覧数など)に基づいてランキングした上でAIが要約レポートを生成するエージェントスキルです。自らを「エージェント型ソーシャル検索エンジンの決定版」と位置づけています。",
+    "highlights": "・SEO的な関連性ではなく実際のエンゲージメント量で結果を評価し、同一トピックの関連報道をクラスタ化\n・企業名での検索時には特許出願や採用ページ、株価動向(S&P500との比較)まで取得可能\n・APIキー不要で動く最小構成から、SQLiteによるローカル保存・ウォッチリスト・定期ダイジェストまで拡張できる設計",
+    "usage_ideas": "市場調査やトレンド監視、競合企業のSNS上の評判分析などに活用できます。日次でウォッチリストを設定し、特定ブランドや製品に関する直近の反応を自動的にダイジェスト化する運用が考えられます。"
+  },
+  "ChromeDevTools/chrome-devtools-mcp": {
+    "overview": "Chrome DevTools MCPは、Claudeなどのコーディングエージェントが実際のChromeブラウザを操作・検査できるようにするMCPサーバーおよびCLIです。Puppeteerを用いたブラウザ操作、パフォーマンストレースの記録と解析、ネットワークリクエストやコンソールログの確認などを行えます。",
+    "highlights": "・DevToolsのパフォーマンストレース機能をエージェントから呼び出し、LCPやメモリリークなどの分析スキルも同梱\n・スクリーンショット取得やソースマップ付きスタックトレースの読み取りなど、実ブラウザでのデバッグをエージェントに提供\n・Cursor、Copilotなど主要コーディングエージェントとの連携が整備され、スター数6万超と急速に支持を集めている",
+    "usage_ideas": "フロントエンド開発でAIエージェントに実機ブラウザでの動作確認やパフォーマンス調査を任せる用途に向いています。CIでの自動デバッグや、バグ報告時のスクリーンショット・ネットワークログ収集を自動化するエージェントワークフローとの組み合わせが考えられます。"
+  },
+  "tradermonty/claude-trading-skills": {
+    "overview": "個人投資家・トレーダー向けに作られたClaude Skillsのコレクションで、市場分析、チャート確認、経済指標カレンダー、スクリーナー、戦略立案などの作業をワークフロー化します。売買の意思決定自体は行わず、レビューやリスク管理、トレード記録を支援するツールキットです。",
+    "highlights": "・VCPやCANSLIONなどのスクリーナー、ポジションサイジング、売買前の規律チェックなど多数のスキルを収録\n・無料の公開データのみで動く「有料API不要」構成も用意され、導入コストが低い\n・日次市場チェックや週次ポートフォリオレビューなど、workflowsディレクトリでタスクをテンプレート化",
+    "usage_ideas": "AIエージェントを使った個人投資の意思決定支援ツールとして、日々の市場チェックやトレード日誌の自動化に利用できます。バックテストや戦略研究スキルと組み合わせることで、投資教育や個人のトレーディングルール構築にも応用できそうです。"
+  },
+  "ag-ui-protocol/ag-ui": {
+    "overview": "AG-UI(Agent-User Interaction Protocol)は、AIエージェントとフロントエンドアプリケーションを接続するためのオープンなイベントベースプロトコルです。双方向ストリームで型付きイベントをやり取りすることで、どのフレームワークで作られたエージェントでもクライアント側で一貫して描画できます。",
+    "highlights": "・ストリーミングチャット、ジェネレーティブUI、共有ステート同期、人間承認を挟むHuman-in-the-loopなど8系統のイベントを定義\n・LangChain、CrewAI、Google ADK、Pydantic AIなど主要フレームワークと連携し、TypeScript/Python/.NET向けSDKを提供\n・1.0版でスペックが安定化し、Google・Microsoft・Amazon・Oracleなどの採用が紹介されるなどエコシステムが急拡大中",
+    "usage_ideas": "エージェントをチャットUIだけでなく業務アプリのフロントエンドに統合する際の共通プロトコルとして使えます。CopilotKitなどの実装と組み合わせ、エージェントが生成するUIコンポーネントや共有状態をアプリ側に反映させるプロダクトに向いています。"
+  },
+  "meta/astryx": {
+    "overview": "AstryxはMetaが公開したオープンソースのデザインシステムで、React 19以降とStyleXを用いたUI構築のための150以上のアクセシブルなコンポーネント、テーマ機能、CLIを提供します。ビルドプラグインの導入なしに、ビルド済みCSSと型付きReactコンポーネントをそのまま利用できます。",
+    "highlights": "・CSS変数によるテーマ切り替えや、コンポーネントのソースを丸ごとコピーできる「swizzle」コマンドなど柔軟な拡張性\n・開発者とAIコーディングエージェントが同じ方法で使えるよう設計され、initコマンドでAGENTS.md/CLAUDE.mdにガイドを生成\n・Meta社内で8年以上・13,000以上のアプリで使われてきた実績を背景に公開され、スター数3万超を記録",
+    "usage_ideas": "社内向けデザインシステムをオープンソース化した例として、既存のTailwindやCSS Modulesと併用しながら段階的にUIを統一したいチームに向いています。AIエージェントによるUI自動生成・コンポーネント改修の基盤としても活用が期待されます。"
+  },
+  "pookjw/HermesEnabler": {
+    "overview": "HermesEnablerは、任意のApple Watch機種でエルメス(Hermès)版の時計フェイスを有効化できるようにするサイドロード型のiOS/watchOSアプリプロジェクトです。iPhone側のホストアプリとWatch側のコンパニオンアプリ(HermesCompanion)で構成されています。",
+    "highlights": "・watchOS 27.0〜27.3 beta 1に対応し、SideloadlyによるIPAサイドロードまたはXcodeでのビルドに対応\n・MobileGestaltのバックアップ/復元機能を内蔵し、アプリ削除前の復元を推奨する運用ドキュメントを用意\n・Claude CodeやCodex向けのエージェント・スキルマーケットプレイス(.agents/plugins)を同梱している点が特徴的",
+    "usage_ideas": "対応機種以外のApple Watchでも特定の時計フェイスデザインを利用したいユーザー向けの個人利用ツールです。同種のClockyプロジェクトなどと役割が分かれており、watchOSバージョンに応じて使い分ける運用が想定されます。"
+  },
+  "we-promise/sure": {
+    "overview": "Sureは、開発が停止したMaybe Financeをフォークしたコミュニティ主導のオープンソース個人資産管理アプリです。セルフホストを前提に、ブラウザ・macOSデスクトップアプリ・モバイルアプリ・APIなど複数の方法でアクセスできます。",
+    "highlights": "・キャッシュフローや純資産、支出の可視化を行うダッシュボードを搭載し、Dockerでのセルフホストや複数のワンクリックデプロイ先に対応\n・財務状況について質問できるAIアシスタント機能を備える\n・開発停止したプロジェクトをコミュニティが引き継いで活発に開発を継続しており、スター数1.9万・コミット4,500超と勢いがある",
+    "usage_ideas": "家計簿サービスに個人情報を預けたくない人が、自前サーバーで資産管理を行う用途に適しています。Maybe Financeの後継という位置づけのため、同種のセルフホスト型金融管理ツールを探しているユーザーの移行先としても利用されそうです。"
+  },
+  "obsidianmd/obsidian-skills": {
+    "overview": "Obsidianと連携するためのエージェントスキル集で、Markdown(Obsidian記法)、Bases(.baseファイル)、JSON Canvas(.canvasファイル)などのオープンフォーマットをAIエージェントに理解・操作させる。Agent Skills仕様に準拠しているため、Claude Code、Cursor、GitHub Copilotなど複数のエージェントで利用できる。",
+    "highlights": "・Obsidian公式が提供する7種類のスキル(obsidian-markdown、obsidian-bases、json-canvas、obsidian-cli、obsidian-headlessなど)でノート操作を幅広くカバー\n・CLIからの同期・公開やWebページからのMarkdown抽出(defuddle)、CSV/JSONからのテンプレート生成(knap)など実用的な機能を含む\n・公式プロジェクトとしてリリースされたことで注目を集め、5万を超えるスターを獲得",
+    "usage_ideas": "Claude CodeなどのコーディングエージェントにObsidianのVaultを直接編集・整理させたり、Web記事を取り込んでノート化する自動化に活用できる。個人のナレッジベース管理やチームのドキュメント自動生成と組み合わせることで、エージェント経由のPKM(Personal Knowledge Management)運用が実現しやすくなる。"
+  },
+  "dream-num/univer": {
+    "overview": "Univerはスプレッドシート・ドキュメント・プレゼンテーションなどのOffice機能を自社製品に組み込めるオープンソースSDK。編集・計算・コラボレーション・ファイル処理を、人間だけでなくAIエージェントからも利用できるように設計されている。",
+    "highlights": "・Web SDK(コア)、Server SDK(共同編集・ファイル入出力)、AI SDK(エージェント連携)の3層構成でAI時代のOfficeスタックを志向\n・プラグイン+プリセット構成とFacade APIにより、ワークブックやセルをコードから直接操作可能\n・Operational Transformation(OT)によるリアルタイム共同編集やNode.js上でのヘッドレス処理に対応し、3万以上のスターを獲得",
+    "usage_ideas": "自社SaaSにExcel/Wordライクな編集機能を組み込む用途や、AIエージェントが表計算・文書生成を自動で行う「AIオフィス」構築の基盤として使える。Google WorkspaceやMicrosoft 365の代替的なAI統合オフィスツールを独自に構築したいチームに向いている。"
+  },
+  "kajisho5/ffmpeg-skill": {
+    "overview": "コーディングエージェント向けのローカル動画編集スキルで、41種類のFFmpegツールと機械判読可能な契約(contract)、MCPサーバーを提供する。クラウドやAPIキーを使わず、Claude Code、Cursor、Codexなどのエージェントがffmpeg/ffprobeだけでカット・結合・字幕付けなどの編集作業を行える。",
+    "highlights": "・各操作を型付きスクリプト化し、素材の解析→編集→検証という一貫したワークフローをエージェントに提供\n・MCPサーバーはデフォルトで主要12ツールを公開し、環境変数で全41ツールに拡張可能。contract --jsonで入出力仕様を機械判読可能に公開\n・TikTok/Reels/YouTubeなど配信先別テンプレートやdoctorコマンドによる環境診断を備え、1万3千超のスターを獲得",
+    "usage_ideas": "動画編集の自動化パイプラインやSNS向け動画の一括書き出し作業をAIエージェントに任せる用途に向く。クラウド不要・無料というプライバシー重視の点で、クラウド動画編集SaaSの代替としてローカル環境での利用が期待される。"
+  }
+}

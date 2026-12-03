@@ -1,0 +1,49 @@
+リポジトリ名,主要言語,概要,GitHubURL,Star増分,注目ポイント/要約,活用アイデア/関連性/所感,ライセンス,first commit日
+elementalsouls/Claude-BugHunter,Python,Claude Codeに組み込むスキルバンドルで、許可された脆弱性診断やバグバウンティ調査を支援するツールです。85個のスキルと16のスラッシュコマンドを備え、681件の公開HackerOneレポートから抽出した24種類の脆弱性クラスのパターンを活用します。エンタープライズのID管理製品やクラウド基盤を対象とした調査フローも含まれています。,https://github.com/elementalsouls/Claude-BugHunter,1595,"・681件の公開バグ報告を基にした24脆弱性クラス分のスキル群で、XSSやSSRF、IDORなどのWebアプリ診断を体系化
+・Microsoft 365/Entra ID、Okta、VMware vCenterなど企業向け境界システムの調査スキルを収録
+・提出前の裏付けチェックや証拠の匿名化など、責任ある開示(レスポンシブル・ディスクロージャー)を支援する検証ゲートを搭載",許可を得たペネトレーションテストやバグバウンティプログラムでの調査効率化に向いており、Burp SuiteなどのMCP連携ツールと組み合わせて使う想定です。内部ADやC2、ポストエクスプロイテーションは意図的に対象外とされており、あくまで合法的な外部セキュリティ診断向けの構成になっています。,"MIT license, CC-BY-4.0 license",
+obra/superpowers,Shell,AIコーディングエージェント向けのスキルフレームワークで、ブレインストーミングから計画、実装、レビューまでの開発プロセスを体系化します。タスクに応じて関連スキルが自動的に発火し、要件の明確化や計画立案、テスト駆動開発などを段階的に進めます。,https://github.com/obra/superpowers,973,"・要件のブレインストーミング→計画→サブエージェントによる実装→レビューという一連の開発手法をスキル群として提供
+・レッド・グリーン・リファクタのTDDサイクルやgit worktreeを使った作業分離など実践的なワークフローを内包
+・Claude Code、Cursor、Codex、Gemini CLIなど複数のコーディングエージェントに対応したインストール手順を用意",AIエージェントに自己流ではなく一貫した開発手法を強制したいチームや個人開発者に向いています。大規模な機能追加をサブエージェント単位のタスクに分割して進めたい場合や、コードレビュー・デバッグの手順を型化したい場合の導入が考えられます。,MIT license,
+HKUDS/CLI-Anything,Python,既存のソフトウェアをAIエージェントが扱えるCLIへ自動生成するプロジェクトです。7段階のパイプラインでソフトウェアのコードベースを解析し、JSON出力やREPLモード、SKILL.mdを備えたエージェントフレンドリーなCLIを作り出します。CLI-Hubというパッケージマネージャーで、コミュニティ製CLIの検索・導入・更新も行えます。,https://github.com/HKUDS/CLI-Anything,577,"・GIMP、Blender、LibreOffice、OBS StudioなどGUI中心の既存ソフトを、エージェントが扱えるCLIへ変換する生成パイプラインを提供
+・Claude Code、Cursor、Codexなど複数のエージェントハーネス向けにプラグイン/スキル形式で統合
+・pipでインストールできるCLI-Hubにより、生成済みCLIの共有・配布が容易",GUI操作しかできなかったデスクトップアプリをAIエージェントから自動操作したい場面や、社内ツールをエージェント対応させたい場合に活用できます。AutoGPTやOpenInterpreterのような汎用エージェント基盤と組み合わせることで、より広範なソフトウェア操作の自動化が期待できます。,Apache-2.0 license,
+jingyaogong/minimind,Python,わずか64MパラメータのLLMを、1台のGPUで約2時間かけてゼロから学習できる教育的プロジェクトです。トークナイザー作成からプリトレーニング、SFT、LoRA、DPO、PPO/GRPOなどの強化学習、蒸留まで、LLM構築の全工程をネイティブPyTorchで実装しています。,https://github.com/jingyaogong/minimind,557,"・大規模な計算資源を使わずRTX3090一枚・2時間程度でLLMを一から訓練できる点が注目され、学習目的での利用者が多い
+・事前学習からSFT、DPO、RLHF系手法、知識蒸留までフルパイプラインを一貫してサポート
+・OpenAI互換APIサーバーやStreamlit製チャットUI、llama.cpp/vLLM/Ollamaによる推論にも対応",LLMの内部構造や学習プロセスを手を動かして理解したい学生・研究者向けの教材として最適です。独自データでの小型LLM実験や、nanoGPT・llm.cのような軽量実装系プロジェクトと比較しながら学ぶ用途にも向いています。,Apache-2.0 license,
+cursor/plugins,TypeScript,Cursorエディタのプラグインマーケットプレイスとなるリポジトリで、プラグイン仕様と公式プラグイン群を管理しています。各プラグインは`plugin.json`マニフェストを持つ独立ディレクトリとして構成され、ルートの`marketplace.json`で一覧管理されています。,https://github.com/cursor/plugins,232,"・コードレビュー支援やエージェントオーケストレーション、SDK/CLI案内など開発者向けプラグインを多数収録
+・メール、カレンダー、CRM、決済、HRなど多岐にわたるサードパーティ連携コネクタを提供
+・プラグインはSKILL.md(エージェントスキル)、.mdc(Cursorルール)、mcp.json(MCPサーバー定義)を組み合わせて拡張可能",Cursorを使う開発チームが社内ツールや外部SaaSとの連携を拡張したい場合に、公式プラグインをそのまま利用したり、仕様に沿って自作プラグインを公開したりする用途が考えられます。VS Code拡張機能のマーケットプレイスに近い役割を、AIエディタ版として担っています。,,
+firecrawl/firecrawl,TypeScript,Webサイトのスクレイピングやクロールを行い、AIエージェントが扱いやすいMarkdownや構造化JSONに変換するツールキットです。検索、スクレイプ、クロール、サイトマップ取得に加え、Alexandriaという外部データソース連携機能も備えています。,https://github.com/firecrawl/firecrawl,839,"・単一ページのスクレイプだけでなく、サイト全体のクロールやバッチスクレイプ、サイトマップ取得まで一括対応
+・Python、Node.js、Go、Java、Rustなど多言語SDKとMCPサーバー対応により、エージェント実装への組み込みが容易
+・ローカルで動く単体バイナリ版「Firecrawl Local」とDocker/Kubernetesでのセルフホスト版の両方を提供し、クラウド版と使い分けられる",RAGパイプラインのデータ収集基盤や、エージェントがリアルタイムにWeb情報を取得する際のバックエンドとして利用できます。LangChainやLlamaIndexなどのエージェント/RAGフレームワークと組み合わせることで、検索拡張生成の精度向上に役立ちます。,AGPL-3.0 license,
+nginx/nginx,C,Webサーバーとしてだけでなく、ロードバランサーやリバースプロキシ、APIゲートウェイ、コンテンツキャッシュとしても機能するNGINXの公式ソースリポジトリです。モジュール単位の拡張性と、マスター・ワーカープロセスモデルによる高い並行処理性能が特徴です。,https://github.com/nginx/nginx,132,"・静的/動的モジュールによる柔軟な機能拡張と、CPUコア数に応じたワーカープロセス構成
+・大規模トラフィックに耐える実績から、長年にわたりWebインフラの事実上の標準として広く利用
+・テキストベースの設定ファイルと共有メモリゾーンにより、レート制限などの機能をシンプルに実現",大規模サービスのリバースプロキシやロードバランサー、静的コンテンツのキャッシュサーバーとして、Apache HTTP ServerやCaddy、Envoyなどと並ぶ選択肢になります。マイクロサービス構成のAPIゲートウェイやTLS終端用途としても広く使われています。,BSD-2-Clause license,
+openvinotoolkit/openvino,C++,OpenVINOは、AI推論モデルの最適化とデプロイを行うためのオープンソースツールキットです。PyTorch、TensorFlow、ONNXなど様々なフレームワークで学習したモデルを変換し、Intel製CPU・GPU・NPUをはじめとする多様なハードウェア上で高速に実行できます。コンピュータビジョン、音声認識、自然言語処理、生成AI(LLM含む)まで幅広い用途に対応しています。,https://github.com/openvinotoolkit/openvino,157,"・C++/Python/C/Node.jsなど複数言語のAPIを提供し、GenAI向けの最適化パイプラインAPIも用意
+・NNCFによる量子化・スパース化、OpenVINO Model Serverでの配信など周辺エコシステムが充実
+・Hugging Face(Optimum Intel)、torch.compile、ONNX Runtime、vLLM、LangChain/LlamaIndexなど主要なAI開発ツールと連携可能",エッジデバイスやオンプレ環境でLLM・画像認識モデルを高速に動かしたい場合に有効で、クラウド依存を減らしつつ推論コストを抑えられます。Hugging FaceモデルをそのままIntelハードウェアに最適化してデプロイする用途や、vLLMバックエンドとして大規模言語モデルの推論基盤に組み込む使い方が考えられます。,Apache-2.0 license,
+cathrynlavery/diagram-design,HTML,diagram-designは、Claude CodeやGitHub Copilotなどのコーディングエージェント向けに、編集出版物レベルの美しい図を自動生成するエージェントスキルです。54種類の図タイプをサポートし、ビルド不要の自己完結型HTML/SVGファイルとして出力します。draw.ioやMermaid、Excalidraw、PlantUMLなど既存図のインポートにも対応しています。,https://github.com/cathrynlavery/diagram-design,809,"・各図はミニマル(ライト/ダーク)とフル編集デザインの3バリアントで出力され、4pxグリッドに基づくレイアウトとCIによる重なり・クリッピング検査を実施
+・ウェブサイトからカラーパレットやフォントを抽出してWCAG AAコントラストを確認するブランド取り込み機能
+・GitHub Actionやローカルスクリプトでの検証、stdio経由のMCPサーバーによるレンダー・エクスポート機能を搭載",README内のアーキテクチャ図やプレゼン資料用の図を、デザイナーなしで一貫したスタイルで量産したい開発チームに向いています。既存のMermaid図をそのまま高品質な編集デザインに変換する用途や、ドキュメント公開前の最終仕上げとして使うケースが想定されます。,MIT license,
+mvanhorn/last30days-skill,Python,last30days-skillは、Reddit、X、YouTube、TikTok、Hacker News、Polymarketなど20以上のソースを横断して直近30日分の話題を調査し、エンゲージメント(いいね数や閲覧数など)に基づいてランキングした上でAIが要約レポートを生成するエージェントスキルです。自らを「エージェント型ソーシャル検索エンジンの決定版」と位置づけています。,https://github.com/mvanhorn/last30days-skill,693,"・SEO的な関連性ではなく実際のエンゲージメント量で結果を評価し、同一トピックの関連報道をクラスタ化
+・企業名での検索時には特許出願や採用ページ、株価動向(S&P500との比較)まで取得可能
+・APIキー不要で動く最小構成から、SQLiteによるローカル保存・ウォッチリスト・定期ダイジェストまで拡張できる設計",市場調査やトレンド監視、競合企業のSNS上の評判分析などに活用できます。日次でウォッチリストを設定し、特定ブランドや製品に関する直近の反応を自動的にダイジェスト化する運用が考えられます。,MIT license,
+google-labs-code/stitch-skills,TypeScript,stitch-skillsは、GoogleのデザインツールStitch向けのMCPサーバーと連携するエージェントスキル集です。デザインの生成やデザインシステムの作成、既存コードやWebアプリからのデザイン抽出、React/React Native/shadcn/uiなどへのコード生成まで、16個のスキルを3つのプラグインバンドルにまとめています。,https://github.com/google-labs-code/stitch-skills,400,"・Agent Skillsのオープン標準(SKILL.md、scripts/、resources/、examples/)に準拠した構成
+・Stitch MCPサーバー(Stitch APIキーが必要)に依存し、Antigravity、Claude Code、Codex、Cursor、GitHub Copilot/VS Code、OpenCodeなど複数のエージェントに対応
+・スキル同士が連携する設計で、例えば「コード→デザイン」変換は抽出・アップロード用スキルを内部で呼び出す",デザインツールとコーディングエージェントを繋ぎ、デザインカンプから直接Reactコンポーネントやダッシュボードを生成するワークフローに使えます。既存のWebアプリのUIをStitchに取り込んでデザインシステム化し、チームでの再利用を進める用途も考えられます。,Apache-2.0 license,
+mjmirza/app-store-compliance,Shell,app-store-complianceは、App StoreやGoogle Playでの審査リジェクトを避けるための「プレイブック」兼事前チェックツールです。約128件の文書化されたリジェクトパターンをデータベース化し、Xcode/Androidプロジェクトをスキャンしてプライバシーマニフェストやデータセーフティ宣言、権限設定などの問題を検出します。,https://github.com/mjmirza/app-store-compliance,396,"・シェルスクリクトによる事前チェックガードがBLOCKED/CLEAR/NOT CHECKEDで結果を報告し、fastlaneやeas submitなどの提出コマンド前にフックとして実行可能
+・EU AI ActやDSA、COPPAなど約117件の規制期限を90日サイクルで監視するデータベースを内包
+・Claude Code、Codex、Gemini CLI、Cursorなどのコーディングエージェント向けにスキルとして統合でき、AIエージェント活用のトレンドに合致している",モバイルアプリのリリース前チェックリストを自動化したいチームや、審査リジェクトによるリリース遅延を減らしたい開発者に有用です。CI/CDパイプラインに組み込み、提出前に自動でコンプライアンスチェックを走らせる運用が考えられます。,,
+Tracer-Cloud/opensre,Python,OpenSREは、CI/CDの障害やプロダクションインシデントの原因を調査し修正を提案するオープンソースのAIエージェントです。失敗したCIログやコミット履歴、デプロイ情報を収集し、仮説検証のループを回しながら原因を特定、レビュー用の修正を自動で用意します。,https://github.com/Tracer-Cloud/opensre,302,"・対話的なREPL、CI向けのヘッドレスコマンド(opensre ask)、Python APIの3種類のインターフェースを提供
+・Grafana、Datadog、CloudWatch、Kubernetes、AWS、GitHub、GitLab、PagerDuty、Slackなど60以上の外部ツールと連携
+・Ollamaなど自前のLLMを使った完全セルフホストや、AWS AMI・Dockerなど複数のデプロイ形態に対応",CI失敗の調査に時間を取られているSREチームが、原因分析を自動化してMTTRを短縮する用途に向いています。Slackと連携してインシデント発生時に即座に調査結果を通知する運用フローへの組み込みが考えられます。,Apache-2.0 license,
+toeverything/AFFiNE,TypeScript,AFFiNEは、ドキュメント・ホワイトボード・データベースを統合したプライバシー重視のオープンソースワークスペースで、NotionとMiroの代替を目指しています。エッジレスキャンバス上でリッチテキスト、付箋、Webページ埋め込み、データベース、スライドなどのブロックを自由に配置できる点が特徴です。,https://github.com/toeverything/AFFiNE,463,"・YjsベースのCRDTとRust実装のy-octo/OctoBaseにより、ローカルファースト設計とリアルタイム同期・協同編集を両立
+・BlockSuiteというブロック単位の協調編集エンジンを基盤とし、Web/デスクトップ(Electron)両対応
+・マインドマップやスライド生成を行うAIアシスタント「AFFiNE AI」を搭載し、Dockerでのセルフホストにも対応",ドキュメント作成とビジュアルな思考整理(マインドマップ、ホワイトボード)を1つのツールでまとめたいチームに向いています。プライバシーを重視してNotionやMiroから移行したいユーザーや、自前サーバーでのセルフホスト運用を考えるケースに適しています。,MIT license,
+XiaoYouChR/Ghost-Downloader-3,Python,Ghost Downloader 3はWindows・macOS・Linux・Androidで動くクロスプラットフォームのダウンローダーで、HTTP、マグネット/BitTorrent、FTP、M3U8、MPEG-DASH、eD2kなど多様なプロトコルを一つのアプリで扱えます。YouTubeやBilibiliの動画、GitHub・HuggingFaceのファイルをミラー高速化付きでダウンロードできるほか、ブラウザ拡張機能でページ内のメディアを検出して連携します。,https://github.com/XiaoYouChR/Ghost-Downloader-3,771,"・PySide6(Qt)ベースのGUIにPyQt-Fluent-Widgetsを採用し、asyncio+uvloop/winloopで非同期処理を実現
+・aria2互換のRPC APIやCLIツール「ghd」を備え、ダウンロード中のURL・ヘッダー・プロキシ変更にも対応
+・yt-dlpやFFmpeg、libtorrentなど定評あるライブラリを組み合わせ、Android版ではライブM3U8の録画・バックグラウンド継続にも対応",普段使いの汎用ダウンローダーとして、動画サイトからのダウンロード、torrentやFTP取得、GitHub/HuggingFaceからの大容量モデル・リポジトリ取得まで一本化できます。aria2互換APIを持つため既存のダウンロード管理UIやスクリプトとの連携も検討できそうです。,GPL-3.0 license,
+zhouxiaoka/autoclip,Python,AutoClipはOpusClipのオープンソース代替として作られたローカルファーストのデスクツールで、ポッドキャストや講義、ゲーム実況などの長尺動画から見どころを自動抽出し、字幕・サムネイル・キャプション付きの短尺クリップを生成します。AI Style Clonerや36種類のテンプレートを使った自動リフレーミング、Douyin・TikTok・YouTube Shortsなど各プラットフォーム向けの投稿文生成にも対応します。,https://github.com/zhouxiaoka/autoclip,790,"・ローカル実行が基本方針で、クラウドAPIキーの利用も自前のOllama/LM Studio+Whisper/SenseVoiceによる完全オフライン運用も選択可能
+・MCPサーバーとしても動作し、AIエージェントから動画クリッピング機能を呼び出せる設計
+・FastAPI+React+Tauriの構成でクロスプラットフォーム対応、UI・ドキュメントが20言語に対応し国際的な支持を集めている",サブスク不要でOpusClipのような自動クリップ生成を試したいクリエイターやMCP連携でAIエージェントに動画編集タスクを任せたい開発者に向いています。配信のアーカイブやセミナー動画をショート動画化するワークフローの自動化に活用できそうです。,MIT license,

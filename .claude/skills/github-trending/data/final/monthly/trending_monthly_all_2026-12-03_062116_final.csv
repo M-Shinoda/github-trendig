@@ -1,0 +1,58 @@
+リポジトリ名,主要言語,概要,GitHubURL,Star増分,注目ポイント/要約,活用アイデア/関連性/所感,ライセンス,first commit日
+Nutlope/hallmark,CSS,Hallmarkは「AIが作ったように見えない」Webページを生成するための設計スキルで、Claude Code、Cursor、Codex、OpenCodeなどのコーディングエージェント向けに提供されている。50種類のテーマからランダムに3つを提示し、訪問者のタスクを中心にページを構築した上で、ブラウザ上でAI生成特有のパターンを検出・修正する。,https://github.com/Nutlope/hallmark,19575,"・Floor/Reflex/Finishの3段階の品質ゲートで、必須チェックと裁量的な上書きを区別
+・ヒーローセクションを単独でレビューしてから残りを構築し、複数画面幅でのレンダリング確認後に別コンテキストのサブエージェントが最終レビューする工程を採用
+・755枚のWikimedia Commonsのフリー画像ライブラリを備え、既存ページの/hallmark redesignや/hallmark auditにも対応",ランディングページや紹介サイトをAIエージェントに作らせる際、「いかにもAI製」な見た目を避けたい開発者やデザイナーに有用。AI生成デザインツール全般と比較して、品質ゲート付きの自己完結型HTML/CSS出力という点が差別化要素になる。,MIT license,
+cloudflare/security-audit-skill,JavaScript,Cloudflareが公開するコーディングエージェント向けスキルで、多段階のセキュリティ監査を実行し、独立検証済みで機械判読可能な脆弱性レポートを生成する。偵察、網羅的な探索、候補の検証、構造化出力、独立した再検証、報告という6フェーズのワークフローで構成される。,https://github.com/cloudflare/security-audit-skill,24957,"・発見者とは別のエージェントが各候補を反証しようと試みる「敵対的検証」で誤検知を減らす仕組み
+・findings.jsonにconfirmed/needs_validation/rejectedの3段階の判定を記録し、スキーマとNode.js製バリデータで品質を保証
+・外部通信を遮断したサンドボックスでの実行を前提とし、複数回の監査を積み重ねることでカバレッジを高める設計",CI/CDパイプラインに組み込んで継続的な脆弱性診断を自動化したり、既存の静的解析ツールと組み合わせてAIエージェントによる二次検証レイヤーとして使うことが考えられる。Cloudflareという大手インフラ企業が公開したことで、エージェント型セキュリティ監査の信頼性向上に寄与している。,MIT license,
+milind-soni/OpenMausBot,TypeScript,OpenMausBotはGrok Botに似たオープンソースのAIボットチームアプリで、Claude CodeやCodexなどのCLIをローカルで動かし、それぞれ個性やモデル、専用の仮想マシンを持つ「ボット」とチャット形式で対話できる。各ボットにクラウドまたはローカルの仮想デスクトップ(VM)を割り当て、作業状況をリアルタイムに確認しながらリスクの高い操作は承認制で実行する。,https://github.com/milind-soni/OpenMausBot,19211,"・harnessサーバー(127.0.0.1:8799)がclaude/codex/grok各CLIのプロセスを統括し、SSEで単一のイベントストリームに正規化
+・ボットごとにクラウドデスクトップ、ローカルVM、または自分のPC(macOS/Ubuntu Xorgで明示的opt-in時)を割り当てられる「Computer」機能が特徴
+・ElectronによるmacOS/Windows/Ubuntu向けアプリ化やMCPサーバーでの外部連携、Composio連携による接続アプリ対応など実用的な統合を備える",複数のAIコーディングエージェントを「チームメンバー」として同時運用し、タスクごとに担当ボットへ振り分けるワークフロー管理に活用できる。Grok BotなどのAIボットチャットツールのオープンソース代替として、ローカルファースト・BYO(bring-your-own)モデル志向のユーザーに向いている。,Apache-2.0 license,
+pingdotgg/t3code,TypeScript,T3 Codeは、Claude Code、Codex、CursorなどのコーディングAIエージェントを一つのインターフェースから操作できるコントロールプレーンです。既存のサブスクリプションを使ってエージェントを動かし、PC・Web・スマートフォンの間でスレッドを同期できます。別マシン上のエージェントにローカルネットワークやTailscale経由で遠隔接続することも可能です。,https://github.com/pingdotgg/t3code,47623,"・Claude Code、Codex、Cursor、OpenCodeや任意のACPエージェントに対応し、スレッド途中でモデルやエージェントを切り替え可能
+・各スレッドが専用のGit worktreeを持ち、アプリ内で差分レビューやコミット・プッシュ・PR作成ができる
+・デスクトップ・Web・iOS/Androidアプリで同じサーバー上のスレッドを同期し、外出先からも進行中のタスクを承認できる",外出先からコーディングエージェントの承認や指示出しをしたいチームや個人開発者に向いています。複数のエージェントを横断的に使い分けたいワークフローや、リモート開発環境の統制にも活用できそうです。,MIT license,
+anthropics/skills,Python,anthropics/skillsは、Claudeが特定タスクを再現可能な形で実行するための「Agent Skills」を集めたAnthropic公式のパブリックリポジトリです。各スキルはSKILL.mdと補助スクリプトを含むフォルダ構成で、デザイン・開発・ビジネスコミュニケーションなど幅広い領域の実例を提供しています。,https://github.com/anthropics/skills,17562,"・docx/pdf/pptx/xlsxなどClaudeの文書生成機能を支える本番利用のスキルがそのまま公開されている
+・Agent Skillsの仕様(spec)とテンプレートが同梱され、独自スキルを自作する足がかりになる
+・Claude Codeのプラグインマーケットプレイス経由でインストールでき、Notionなどパートナー提供のスキルも含む",自社のブランドガイドラインやワークフローに沿った資料作成・データ分析を自動化したい場合のテンプレートとして活用できます。既存スキルを参考にすることで、独自ドメイン向けのカスタムスキルを効率的に開発できる点も魅力です。,,
+thedotmack/claude-mem,TypeScript,claude-memは、コーディングエージェントのセッションをまたいで文脈を保持するためのツールです。各ツール呼び出しをフックでローカルワーカーに送り、別エージェントが短い観察記録とセッション終了時の要約を生成し、次回セッション開始時にはその圧縮インデックスが再注入されます。,https://github.com/thedotmack/claude-mem,11718,"・search→timeline→get_observationsの3段階検索で、必要な詳細だけを取得しトークン消費を抑える設計
+・データはSQLite（~/.claude-mem）に保存され、Chromaによるセマンティック検索も可能。クラウド同期はオプトイン
+・<private>タグで囲んだ内容は保存されないプライバシー配慮や、Webビューアでの活動・設定確認機能を備える",長期間にわたる開発プロジェクトで、過去の意思決定や作業履歴をエージェントに記憶させたい場合に有用です。Claude Code、Codex、Cursorなど複数のエージェントを使い分けるチームが、文脈の引き継ぎを自動化する用途にも適しています。,Apache-2.0 license,
+Jakeschincariol/instagram-agent-skill,Python,Instagram運用を支援する13個のClaudeスキルと5つのローカルPythonツールを集めたリポジトリです。リール用フックの生成、投稿の伸び率分析、キャプションの文字数チェック、文章の人間らしさ補正など、コンテンツ作成を補助する機能を提供し、投稿自体はユーザーが手動で行う設計です。,https://github.com/Jakeschincariol/instagram-agent-skill,6818,"・26種のフック定式からリール用フックを3本生成・採点するbeats.pyや、投稿の伸び率を各アカウントの中央値と比較するswipe.pyなどを搭載
+・キャプションリンターや文章ヒューマナイザー、プロフィール採点、週次計画、コメント・DM対応など運用全般をカバーする幅広いスキル構成
+・InstagramのAPIを直接操作する自動投稿機能は持たず、あくまで下書き作成とデータ分析に特化（MITライセンスで公開）",個人やブランドのInstagram運用効率化、特にコンテンツ企画やキャプション品質向上に活用できます。ただし、SNSアカウントの運用を自動化するツールは各プラットフォームの利用規約と抵触する可能性があるため、実際の投稿・エンゲージメント操作に使う際は規約を確認することが望ましいです。,MIT license,
+backnotprop/plannotator,TypeScript,Plannotatorは、Claude CodeやCodex、Gemini CLI、OpenCodeなどのAIコーディングエージェントが提示する計画やコード変更をブラウザ上でレビューできるローカルツールです。プランやdiff、GitHub/GitLabのPR・MRに注釈・コメントをつけて構造化フィードバックとしてエージェントに返すことができ、チームでの共有や進捗確認もできます。,https://github.com/backnotprop/plannotator,6417,"・BunとTypeScriptで構築され、単一ファイルHTMLにバンドルされた軽量なレビューUIをローカルで起動
+・「Plannotator Inbox」でエージェントからの質問やファイルに返信でき、大きなdiffを章立てして要点から確認できるガイド付きレビュー機能を搭載
+・SSHやdevcontainer経由の利用、SHA256チェックサムやSLSA provenance、SBOM公開など、セキュリティ・リモート利用面にも配慮",複数のAIコーディングエージェントを使い分けるチームが、計画段階から変更内容をレビューし、承認フローやコメントのやり取りを一元化するのに向いています。ObsidianやNotion、VS Codeとの連携もあり、既存の開発・ドキュメント管理フローへの組み込みが期待できます。,"Apache-2.0 license, MIT license",
+Ebony-Vinyl/dsh-our-free-model,JavaScript,dsh-our-free-modelは、DeepSeek Harness（dsh）向けのモデルプロバイダープラグインで、ログインやアカウント登録、APIキー不要で複数のフロンティアモデル（DeepSeek V4.1 FlashやKimi K3など）を無料・無制限に利用できるようにするツールです。中英2言語で説明されており、無料経路はOpenCodeやKiloなど上流ゲートウェイを経由して提供されます。,https://github.com/Ebony-Vinyl/dsh-our-free-model,38831,"・ログイン不要の無料レーンに加え、10種類のアカウント連携チャンネルや77プロバイダーを束ねる自分のAPIキー利用チャンネルも用意
+・OpenAI互換のローカルゲートウェイ、思考予算（reasoning effort）の制御、フォールバックチェーンなど実用的な機能を搭載
+・利用状況ダッシュボードや署名付きプラグイン更新・ロールバック機能など運用面の工夫もあり、ビルド不要・依存ゼロを謳う",APIコストをかけずに複数の最新LLMを試したい開発者やホビイストに向いています。ただし、こうした無料アクセス集約ツールはモデル提供元の利用規約と抵触する可能性があり、README自体も無料プールでのプロンプトログ記録の可能性や提供元都合での利用制限・終了リスクに言及しています。,,
+HKUDS/DeepTutor,Python,DeepTutor（HKUDS）は、チャット・クイズ・深い研究・可視化・問題演習などを一つのワークスペースにまとめた、エージェントネイティブなAI学習支援システムです。「生涯にわたる個別最適化学習」を目標に、科目やプロジェクトごとの整理された学習空間と記憶機能を提供します。,https://github.com/HKUDS/DeepTutor,11282,"・LlamaIndex、PageIndex、GraphRAG、LightRAGなど複数の検索エンジンを選択可能で、出典付き引用や検索品質スコアリング機能を内蔵
+・3層構造の編集可能な記憶（メモリ）と、外部コーディングエージェントとの連携・会話履歴の永続化（Partners機能）が特徴
+・デスクトップアプリ（macOS/Windows）、Docker、PyPI、CLIなど多様な導入方法に対応し、ペルソナやMCPサービスによる拡張性も備える",個別指導や自学自習の支援ツールとして、学習進度の記録や苦手分野の可視化に活用できます。研究者が論文調査やノート整理を一つのワークスペースで行う用途にも応用できそうで、既存のRAGベース学習アシスタントとの差別化点は記憶の永続性と外部エージェント連携にあります。,Apache-2.0 license,
+yetone/magpie,Go,ローカルゲートウェイとして動作し、Claude、ChatGPT、Copilot、Geminiなど複数の有料AIコーディングサブスクリプションやAPIキーをプールして、利用量が切れたエージェントを自動で別のアカウント/モデルに切り替えるツール。OpenAI/Anthropic/Gemini形式など複数のAPIフォーマットに対応し、Claude Code、Codex、Claude Desktopなど多数のコーディングエージェントを1つの窓口から利用できるようにする。,https://github.com/yetone/magpie,17005,"・複数の有料プランを1つのゲートウェイにプールし、クォータ切れ時に自動フェイルオーバーする設計
+・ルーティンググループ(smart/order/rotate/usage/pace)やインテントルーティングなど柔軟なモデル振り分け機能
+・macOS/Windows/Linux/Docker/Termuxで動作し、プラグインによるリクエスト/レスポンス改変にも対応",複数のAIコーディングツールを契約しているチームや個人が、レート制限を気にせず作業を継続するための実務的な解決策として使える。ただし、複数の有料アカウントを束ねて利用量制限を回避する仕組みは、各プロバイダーの利用規約(アカウント共有や自動切替の禁止など)に抵触する可能性がある点は留意が必要。,MIT license,
+pbakaus/impeccable,Rust,コーディングエージェント向けの「デザイン語彙」を提供するツールで、UIの質感を調整するスラッシュコマンド(bolder、polish、quieterなど)と、AI特有の凡庸な見た目(いわゆる「AI slop」)を検出・レビューする仕組みを備える。LLMやAPIキーを使わない62個の決定的ルールによる検出エンジンと、ブラウザ上でデザインをその場で編集できるLive Modeが特徴。,https://github.com/pbakaus/impeccable,21211,"・24個のスラッシュコマンドとPRODUCT.md/DESIGN.mdによるコンテキスト管理で、デザインの一貫性を保ちながらAIにUI変更を任せられる
+・APIキー不要のルールベース検出エンジン(62ルール)でAI生成コードの「それっぽいが安っぽい」デザインを自動検出
+・Claude Code、Cursor、Codex CLIなど約20のコーディングツールに対応し、CI向けのSARIF/GitHub annotations出力もサポート",Claude Codeなどのエージェントにフロントエンド実装を任せる際、仕上がりの「AIっぽさ」を減らしプロ品質のUIに近づけるための補助ツールとして使える。デザインシステムを持つチームが、一貫性チェックやコードレビューの自動化パイプラインに組み込む用途が想定される。,Apache-2.0 license,
+sherlock-project/sherlock,Python,ユーザー名を手がかりに400以上のソーシャルメディア・ウェブサービス上のアカウントを横断的に検索するOSINT(オープンソース・インテリジェンス)用CLIツール。結果はテキスト、CSV、XLSXなどで出力でき、プロキシ経由の検索や対象サイトの絞り込み、NSFWサイトの包含などのオプションにも対応する。,https://github.com/sherlock-project/sherlock,25298,"・400以上のサイトを対象にした大規模なユーザー名検索と、サイト定義JSONによる拡張性
+・{?}プレースホルダーによるユーザー名バリエーション検索など柔軟な検索機能
+・pipx/pip/uv/Docker/各種Linuxディストリビューションで導入できる手軽さが長年支持されている理由",セキュリティ研究者が調査対象の公開アカウントを洗い出したり、個人が自分の名前で作られた未知のアカウントの有無を確認したりする用途、ジャーナリズムやブランド監視での利用が想定される。一方で個人の特定・追跡にも使えるため、ストーカー行為や嫌がらせ目的での利用は避けるべきツールでもある。,MIT license,
+AgriciDaniel/claude-seo,Python,Claude Code上で動作する無料・オープンソースのSEO監査プラグインで、29のサブスキルと20の専門サブエージェントにより技術的SEO、コンテンツ品質(E-E-A-T)、構造化データ、AI検索(GEO/AEO)対応などを網羅的にチェックする。/seo auditコマンドでサイト全体を監査し、優先順位付けされた改善プランをレポートとして出力する。,https://github.com/AgriciDaniel/claude-seo,8474,"・最大18の専門エージェントを並列実行してサイトタイプに応じた監査を行い、結果をスコアリングして優先度付きプランに統合
+・Schema.org構造化データの検証・生成や、llms.txtを含むAI検索/AIエージェント対応度の評価など新しいSEOトレンドに対応
+・SQLiteによるドリフト監視(/seo drift)で時系列の変化を追跡でき、レポートはMarkdown/PDF/Excel等で出力可能",自社サイトやクライアントサイトのSEO診断を、有料ツールを使わずClaude Code上で手軽に実施したい開発者・マーケターに向く。Bing Webmaster ToolsやSE Rankingなどの外部データソースと連携させれば、より実データに基づく継続的なSEO改善サイクルを構築できる。,MIT license,
+google-labs-code/stitch-skills,TypeScript,stitch-skillsは、GoogleのデザインツールStitch向けのMCPサーバーと連携するエージェントスキル集です。デザインの生成やデザインシステムの作成、既存コードやWebアプリからのデザイン抽出、React/React Native/shadcn/uiなどへのコード生成まで、16個のスキルを3つのプラグインバンドルにまとめています。,https://github.com/google-labs-code/stitch-skills,6906,"・Agent Skillsのオープン標準(SKILL.md、scripts/、resources/、examples/)に準拠した構成
+・Stitch MCPサーバー(Stitch APIキーが必要)に依存し、Antigravity、Claude Code、Codex、Cursor、GitHub Copilot/VS Code、OpenCodeなど複数のエージェントに対応
+・スキル同士が連携する設計で、例えば「コード→デザイン」変換は抽出・アップロード用スキルを内部で呼び出す",デザインツールとコーディングエージェントを繋ぎ、デザインカンプから直接Reactコンポーネントやダッシュボードを生成するワークフローに使えます。既存のWebアプリのUIをStitchに取り込んでデザインシステム化し、チームでの再利用を進める用途も考えられます。,Apache-2.0 license,
+heygen-com/hyperframes,TypeScript,HeyGenが公開したオープンソースのAI動画編集フレームワークで、HTML/CSS/JavaScriptで動画の構成を記述し、同一入力から同一結果を再現できる決定的(deterministic)なMP4としてレンダリングできる。デスクトップアプリのStudio、CLI、各種コーディングエージェント向けスキルなど複数の利用形態を提供する。,https://github.com/heygen-com/hyperframes,17451,"・ヘッドレスChromeでコンポジションを読み込みPuppeteerでキャプチャ、FFmpegでエンコードするという、Web技術をそのまま動画パイプラインに変換する設計
+・GSAP/CSS/Lottie/Three.js/Anime.jsなど複数のアニメーションアダプタと、トランジション・字幕・チャートなどの既製ブロックカタログ
+・同一入力から同一フレームを再現できる決定的レンダリングにより、CIでの動画リグレッションテストが可能",データに基づく動画(解説動画、字幕付き自動生成コンテンツなど)をコードとして管理・自動生成したい開発者に向く。ClaudeやChatGPTなどのチャットコネクタ経由でAIに動画構成自体を組み立てさせるワークフローとの組み合わせも想定される。,Apache-2.0 license,
+elementalsouls/Claude-BugHunter,Python,Claude Codeに組み込むスキルバンドルで、許可された脆弱性診断やバグバウンティ調査を支援するツールです。85個のスキルと16のスラッシュコマンドを備え、681件の公開HackerOneレポートから抽出した24種類の脆弱性クラスのパターンを活用します。エンタープライズのID管理製品やクラウド基盤を対象とした調査フローも含まれています。,https://github.com/elementalsouls/Claude-BugHunter,27436,"・681件の公開バグ報告を基にした24脆弱性クラス分のスキル群で、XSSやSSRF、IDORなどのWebアプリ診断を体系化
+・Microsoft 365/Entra ID、Okta、VMware vCenterなど企業向け境界システムの調査スキルを収録
+・提出前の裏付けチェックや証拠の匿名化など、責任ある開示(レスポンシブル・ディスクロージャー)を支援する検証ゲートを搭載",許可を得たペネトレーションテストやバグバウンティプログラムでの調査効率化に向いており、Burp SuiteなどのMCP連携ツールと組み合わせて使う想定です。内部ADやC2、ポストエクスプロイテーションは意図的に対象外とされており、あくまで合法的な外部セキュリティ診断向けの構成になっています。,"MIT license, CC-BY-4.0 license",
+kajisho5/ffmpeg-skill,Python,コーディングエージェント向けのローカル動画編集スキルで、41種類のFFmpegツールと機械判読可能な契約(contract)、MCPサーバーを提供する。クラウドやAPIキーを使わず、Claude Code、Cursor、Codexなどのエージェントがffmpeg/ffprobeだけでカット・結合・字幕付けなどの編集作業を行える。,https://github.com/kajisho5/ffmpeg-skill,9296,"・各操作を型付きスクリプト化し、素材の解析→編集→検証という一貫したワークフローをエージェントに提供
+・MCPサーバーはデフォルトで主要12ツールを公開し、環境変数で全41ツールに拡張可能。contract --jsonで入出力仕様を機械判読可能に公開
+・TikTok/Reels/YouTubeなど配信先別テンプレートやdoctorコマンドによる環境診断を備え、1万3千超のスターを獲得",動画編集の自動化パイプラインやSNS向け動画の一括書き出し作業をAIエージェントに任せる用途に向く。クラウド不要・無料というプライバシー重視の点で、クラウド動画編集SaaSの代替としてローカル環境での利用が期待される。,MIT license,
+vercel-labs/agent-browser,Rust,Vercel Labsが開発したRust製のブラウザ自動操作CLIで、AIエージェントがアクセシビリティツリーのスナップショットとref(@e1など)を介してWebページを読み取り、クリックや入力などの操作を行えるようにする。Chrome DevTools Protocolを介して裏で動くデーモンがブラウザを保持し続け、各コマンドは短いシェル呼び出しとして実行される。,https://github.com/vercel-labs/agent-browser,10066,"・要素が非表示・無効・画面外などの場合はクリックを失敗として報告し、見せかけの成功を防ぐ安全設計
+・Chrome for Testingに加えCDP接続、Lightpanda/Obscuraエンジン、iOSシミュレータ、Browserbase/Kernelなどクラウドプロバイダーまで幅広いバックエンドに対応
+・MCPサーバーやバージョン管理されたスキル提供によりAIエージェントへの統合が容易",ブラウザ操作を伴うAIエージェント(Web検索、フォーム入力、スクレイピングなど)のバックエンドとして、Playwrightなどの代替として採用できる。Vercelのエージェント関連プロジェクト群と組み合わせ、エージェント型のWebオートメーション基盤として利用するのが想定される使い方。,Apache-2.0 license,
