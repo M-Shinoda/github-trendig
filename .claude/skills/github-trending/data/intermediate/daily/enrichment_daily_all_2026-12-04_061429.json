@@ -1,0 +1,82 @@
+{
+  "elementalsouls/Claude-BugHunter": {
+    "overview": "バグバウンティと外部レッドチーム作業向けのClaude Codeスキル集。85のスキルが話題に応じて自動で読み込まれ、/hunt・/recon・/reportなど16個のスラッシュコマンドで、偵察から脆弱性探索、検証、レポート作成までを支援する。",
+    "highlights": "・公開済みHackerOneレポート681件を元にした58個のhunt-*スキルで、24種類の脆弱性について検出パターン、ペイロード、攻撃連鎖のテンプレートを持つ・M365/Entra ID、Okta、vCenter、SSL VPN、クラウドIAMなどエンタープライズ環境の攻撃面に対応し、提出前の検証ゲートとVRT準拠の深刻度マッピングを備える・Agent Skills形式のため、Claude CodeのほかOpenCode、Codex CLI、AntiGravityなどにも導入できる",
+    "usage_ideas": "許可を得た対象で、バグバウンティの偵察とレポート作成を半自動化する用途に向く。エージェントにドメイン知識をスキルとして与える設計の実例としても参考になる。内部AD攻撃やC2、ポストエクスプロイトは明示的に対象外で、認可を前提にした運用方針が明記されている点にも注目したい。"
+  },
+  "obra/superpowers": {
+    "overview": "コーディングエージェント向けに、組み合わせて使えるスキル群と開発方法論を提供するフレームワーク。テスト、デバッグ、協働、スキル作成などのスキルが作業中に自動で発動し、設計の詰め、計画、サブエージェントによる実装とレビューという流れをエージェントに守らせる。",
+    "highlights": "・TDD、勘に頼らない体系的なデバッグ、完了を宣言する前の検証を重視し、エージェントの開発プロセスそのものを規律化する・サブエージェント駆動の開発で、数時間の作業でも計画から外れにくいとされる・Claude Code、Codex、Cursor、Gemini CLI、Copilot CLIなど多数のエージェントに対応し、スターは約33万",
+    "usage_ideas": "Claude Codeなどを日常的に使うチームが、エージェントの出力品質を安定させる土台として導入できる。自社向けスキルを書く際の手本にもなる。プロンプトの工夫から「スキルによる方法論の配布」へ移る流れを象徴するプロジェクトだと言える。"
+  },
+  "HKUDS/CLI-Anything": {
+    "overview": "既存のソフトウェアを、AIエージェントが操作できるCLIに変換するプロジェクト。コードベースを解析して設計、実装、テスト、ドキュメント作成までを7段階で行うジェネレータと、作成済みCLIを配布するパッケージマネージャCLI-Hubで構成される。",
+    "highlights": "・GIMP、Blender、LibreOffice、Inkscape、OBS、FreeCAD、Zoteroなどの実際のバックエンドを直接操作し、機能を再実装しない・対話型REPLとサブコマンドの両モード、--jsonによる構造化出力、undo/redo、SKILL.mdの自動生成を備える・テスト約2,460件をすべて通過したと報告しており、Claude Code、Cursor、Codexなど向けのプラグインもある",
+    "usage_ideas": "GUI中心のデスクトップアプリをエージェントから自動操作したい場面で、MCPサーバを自作する代わりの選択肢になる。社内ツールをCLI化してエージェントに組み込む用途にも使える。「CLIはエージェントにとって最も扱いやすいインターフェース」という潮流をよく表している。"
+  },
+  "jingyaogong/minimind": {
+    "overview": "約64Mパラメータの小型言語モデルをゼロから学習するための教育的なオープンソースプロジェクト。事前学習、SFT、LoRA、DPO、RLAIF(PPO/GRPO/CISPO)、ツール利用、エージェント型RL、蒸留までを、ネイティブPyTorchで実装している。",
+    "highlights": "・RTX 3090 1枚でSFT 1エポックを約2時間で回せる手軽さ・RMSNorm、SwiGLU、RoPE+YaRN、GQAを使うdenseモデルと、MoE版(総198M、アクティブ約64M)を公開している・transformers、llama.cpp、vLLM、Ollamaに対応し、OpenAI互換APIサーバとWeb UIも付属する",
+    "usage_ideas": "LLMの学習パイプライン全体を手を動かして理解するための教材として最適。研究や社内勉強会での実験の土台にも使える。ベンチマークの性能はチャンスレベルに近いと作者自身が認めており、実用モデルではなく学習用と割り切るのがよい。"
+  },
+  "cursor/plugins": {
+    "overview": "Cursorのプラグイン仕様と公式プラグインをまとめたマーケットプレイス用リポジトリ。各プラグインは.cursor-plugin/plugin.jsonのマニフェストを持ち、エージェントスキル(SKILL.md)、ルール(.mdc)、MCPサーバ設定(mcp.json)をひとまとめにして配布する。",
+    "highlights": "・スキル、ルール、MCPをひとつにまとめたプラグイン形式を公開仕様として提示している・Orchestrate(クラウドエージェントの並列実行)、Ralph Loop、Thermos(ブランチのレビュー)など、エージェント開発向けの公式プラグインがある・GitHub、Google Workspace、Salesforce、Playwrightなど、SaaS連携プラグインが多数ある",
+    "usage_ideas": "Cursorを使うチームは、社内ツール連携やコーディング規約をプラグインとしてまとめて配布できる。Claude Codeのプラグインやスキルと構造が近く、エディタをまたぐエージェント拡張の標準化の動きを知る資料にもなる。"
+  },
+  "firecrawl/firecrawl": {
+    "overview": "AIエージェント向けのWebデータ基盤。Webの検索、ページのMarkdownや構造化データへの変換、サイトのクロールとマッピング、ページ操作をAPIで提供する。Rust製のローカル版、ホスト型のクラウド版、Docker/Helmによるセルフホストを選べる。",
+    "highlights": "・JavaScriptレンダリング、PDFやOfficeファイルの解析、Crawl/Map/Batch Scrapeに対応し、LLMが扱いやすい形でデータを返す・MCPサーバ、CLI、スキル集、多言語SDKを揃え、エージェントにすぐ組み込める・新しいローカル版(cargo install firecrawl-local)でMCPサーバとして自動登録できる",
+    "usage_ideas": "RAG用のナレッジ収集、競合サイトの監視、エージェントのWeb調査ツールとして使える。Claude CodeなどにMCPで接続すれば、そのままWebを読めるようになる。本体はAGPL-3.0なので、SaaSに組み込む場合はライセンスに注意が必要(SDKはMIT)。"
+  },
+  "nginx/nginx": {
+    "overview": "NGINX Open Sourceの公式リポジトリ。Webサーバ、リバースプロキシ、ロードバランサ、APIゲートウェイ、コンテンツキャッシュとして広く使われる、C言語製の高性能サーバ。",
+    "highlights": "・マスタープロセスとワーカープロセスによるイベント駆動のプロセスモデルと、共有メモリゾーンによるワーカー間の連携・静的モジュールと動的モジュールによる拡張性(njsでJavaScriptでも拡張可能)・HTTP/2、HTTP/3/QUIC、TLS、TCP/UDPプロキシに対応し、GitHubを主な開発拠点にしたことで注目が続いている",
+    "usage_ideas": "Webサービスのフロントやリバースプロキシとして定番の存在。最新のmainlineをソースからビルドしてHTTP/3を試す、独自モジュールを開発する、といった用途にも使える。開発がGitHubに移ったことで、Issueやプルリクエストを通じて上流の動向を追いやすくなった。"
+  },
+  "openvinotoolkit/openvino": {
+    "overview": "Intelが主導する、AI推論の最適化とデプロイのためのオープンソースツールキット。PyTorch、TensorFlow、ONNX、PaddlePaddle、JAXなどのモデルを変換し、CPU(x86/ARM)、Intel GPU、NPUで効率よく推論できる。",
+    "highlights": "・元のフレームワークがなくてもモデルを変換して動かせ、C++、Python、C、Node.jsのAPIを提供する・GenAI APIやOptimum Intel、vLLM、torch.compileとの連携で、LLMや画像生成のエッジ推論に対応する・NNCFによる量子化など、ローカルAIやAI PC向けのエコシステムが揃っている",
+    "usage_ideas": "Intel CPUやNPUを積んだPCやエッジ機器で、LLM、Whisper、YOLOなどをGPUなしで高速に動かしたい場合に有力な選択肢。量子化と組み合わせれば、オンプレミスや端末上でのプライベートな推論基盤を構築できる。テレメトリが既定で有効なので、必要に応じてオプトアウトしたい。"
+  },
+  "cathrynlavery/diagram-design": {
+    "overview": "Claude Code、Codex、GitHub Copilot、CursorなどのAIコーディングエージェントに、編集デザイン品質の図を、単体のHTML+SVGファイルとして描かせるエージェントスキル。アーキテクチャ図、フローチャート、シーケンス図、ER図、ガント、Sankey、Wardleyマップなど54種類の図に対応し、それぞれにライト、ダーク、フル版のバリエーションがある。",
+    "highlights": "・「影なし、Mermaid的な安っぽさなし」を掲げ、アクセント1色、ヘアライン、4pxグリッドといったデザインの好みを明文化したルールでAI出力の質を揃える・SKILL.mdで図の種類を振り分け、必要なリファレンスだけを読み込んでコンテキストを節約する。WebサイトのURLからブランドの配色とフォントを取り込み、draw.io、Mermaid、Excalidraw、PlantUMLの図を描き直すこともできる・SVG、PNG、PDFへの書き出し、MCPサーバー、重なりやはみ出しを検査するGitHub Actionも備え、複数のエージェント環境で使える",
+    "usage_ideas": "設計ドキュメント、技術ブログ、提案資料に載せるアーキテクチャ図やフロー図を、エージェントとの会話だけで見栄え良く作るのに向いている。既存のMermaidやdraw.ioの図を自社ブランドの見た目に統一する用途にも使える。ただし出力は編集しやすいソースではないため、頻繁に更新するドキュメントにはMermaidと使い分けるのが現実的。"
+  },
+  "mvanhorn/last30days-skill": {
+    "overview": "任意のトピックについて、直近30日間のReddit、X、YouTube、TikTok、Hacker News、Polymarket、GitHubなどを横断して調べ、引用付きのブリーフにまとめるAIエージェント用スキル(/last30days)。Claude Code、Codex、Cursor、Gemini CLIなどにインストールして使う。",
+    "highlights": "・検索エンジンの関連度ではなく、高評価、いいね、再生数といった実際のエンゲージメントで結果をランク付けし、複数のプラットフォームに出た同じ話題を1件にまとめる・関連するアカウント、サブレディット、チャンネルを特定し、展開したクエリで並列に検索する。企業が対象なら特許、求人、株価の動きも拾い、トピックを指定しなければ話題を探すモードになる・Reddit、Hacker News、Polymarket、GitHubは設定なしで動く。SQLiteへの保存、定期ウォッチリスト、JSON出力もあり、GitHub Trendingのリポジトリ・オブ・ザ・デイ1位にもなった",
+    "usage_ideas": "新技術や競合製品への最新の反応をつかむ市場調査、記事ネタ探し、プロダクトの評判モニタリングに使える。定期ウォッチリストと組み合わせれば、社内向けのトレンドブリーフを自動で作ることもできる。ただしX、YouTube、TikTokなど一部のソースはAPIキーやログイン済みブラウザが必要で、autoモードではトピックと結果の抜粋が外部の推論プロバイダに送られる場合がある点に注意したい。"
+  },
+  "google-labs-code/stitch-skills": {
+    "overview": "GoogleのAIデザインツールStitchを、そのMCPサーバー経由でコーディングエージェントから操作するためのAgent Skills集。デザイン作成(stitch-design)、コード生成(stitch-build)、補助ツール(stitch-utilities)の3プラグインに、計16個のスキルが含まれる。",
+    "highlights": "・Agent Skillsのオープン標準に沿って作られており、Antigravity、Claude Code、Codex、Cursor、GitHub Copilot、OpenCodeで使え、npx skillsやnpx pluginsで導入できる・画面生成、デザインシステムの抽出からReact、React Native、shadcn/ui、Vite製ダッシュボード、Remotionによる紹介動画まで、デザインからコードへの流れを一通りカバーする・Google Labs発で注目度が高い。ただしREADMEには「Googleの公式サポート製品ではない」と明記されている",
+    "usage_ideas": "UIのプロトタイプをStitchで作り、そのままReactやshadcn/uiのコンポーネントに落とし込むといった、デザインと実装の往復をエージェントに任せられる。既存のフロントエンドからDESIGN.mdやデザインシステムを抽出し、トーンを揃えたまま画面を追加していく用途にも合う。スキル同士に依存関係があるので、一部だけ入れる場合は依存先も一緒に入れる必要がある。"
+  },
+  "mjmirza/app-store-compliance": {
+    "overview": "App StoreとGoogle Playのリジェクトを申請前に防ぐための、オープンなプレイブックと申請前ガードツール。ガイドラインと修正方法に対応づけた128件のリジェクトパターンを基にアプリのフォルダをスキャンし、BLOCKEDやCLEARといった判定を出す。",
+    "highlights": "・プライバシーマニフェストとGoogle PlayのData safetyのチェック、ストア掲載情報とアクセシビリティの監査、EU AI Act、DSA、COPPAなど117件の規制期限の追跡を備える・約12種類のAIコーディングツールにフックとして組み込み、fastlane、eas submit、xcrun altoolなどの申請コマンドを、重大なリスクがあれば実行前にブロックできる・AIでアプリを作る人が増えて申請数が伸び、審査が厳しくなっているという背景がある。自動スキャンで確かめられることと、人が確認すべきことを分けている点も誠実",
+    "usage_ideas": "モバイルアプリのCIや、エージェントによる開発フローの最後にこのガードを入れ、申請前のセルフチェックを自動化するのに向いている。ただし承認を保証するものではなく、開発者アカウントの状態や契約などは手作業のチェックリストで補う前提。独自ライセンスで、年間売上2,000万ドルを超える企業にはロイヤリティが発生するため、商用で使う前に条件を確認したい。"
+  },
+  "Tracer-Cloud/opensre": {
+    "overview": "CI/CDの信頼性を高めるためのオープンソースAIエージェント。パイプラインが失敗すると、ログ、失敗したチェック、直近のコミットやデプロイを読んで原因を特定し、レビュー用の修正をPRブランチにpushしたり、SlackやPagerDutyに要約を投稿したりできる。",
+    "highlights": "・失敗の原因がCI側かコード側かを切り分け、ツール呼び出しのループで仮説を検証し、根拠付きの調査結果を返す・LLM、オブザーバビリティ、クラウドとKubernetes、DB、インシデント管理など60以上の連携があり、対話型REPL、ヘッドレスCLI、Python APIで使える。Ollamaを含め、使うモデルは自分で選べる・送信前に機密情報をマスクし、記録はデフォルトでローカルに保存する。セルフホストにも対応し、本番インシデントの調査にも使える汎用SREエージェントを目指している",
+    "usage_ideas": "テストの不安定さや設定ミスでmainが赤くなる時間を減らしたいチームが、CIの失敗トリアージを自動化するのに向いている。既存の監視スタックと連携させれば、オンコール対応の初動調査を任せることもできる。ただしまだパブリックアルファでAPIが変わる可能性があるため、まずは補助的な通知用途から試すのが無難。"
+  },
+  "toeverything/AFFiNE": {
+    "overview": "ドキュメント、ホワイトボード、データベースを1つにまとめた、オープンソースの次世代ナレッジベース。NotionとMiroの代替を掲げ、プライバシー重視のローカルファーストな設計で、セルフホストもできる。",
+    "highlights": "・ドキュメントとホワイトボードを1枚のキャンバスに統合したEdgelessモードで、テキスト、付箋、データベース、スライドなどを自由に配置できる・BlockSuiteエディタ、Rust製の同期エンジンy-octoとOctoBase、CRDTのYjsでローカルファーストとリアルタイム共同編集を両立し、デスクトップ版はElectron、フロントエンドはReactとViteで作られている・レポートの下書き、アウトラインからのスライド作成、マインドマップ化などができるAFFiNE AIを内蔵する。Community EditionはDockerでセルフホストできる",
+    "usage_ideas": "データを外部のSaaSに置きたくないチームが、社内Wikiやブレストボードをセルフホストで運用するのに向いている。文書と図を行き来しながら設計を詰める作業や、個人のナレッジ管理にも使いやすい。ローカルファーストやCRDTによる同期の実装例として、コードを読む価値も高い。"
+  },
+  "XiaoYouChR/Ghost-Downloader-3": {
+    "overview": "PythonとQt(PySide6)で作られた、クロスプラットフォームのオープンソースダウンロードマネージャー。HTTP、BitTorrentとマグネット、FTP、M3U8、MPEG-DASH、eD2kに加え、YouTubeやBilibiliの動画、GitHubやHugging Faceのファイルも1つのアプリで扱える。",
+    "highlights": "・yt-dlp、libtorrent、N_m3u8DL-RE、FFmpegなどを統合し、普段は別々のツールが必要なプロトコルやサイトを1つにまとめている・ブラウザ拡張でページ内のメディアを検出して認証状態ごと引き継ぐ。ダウンロード中にURL、ヘッダー、プロキシを進捗を失わずに変更でき、aria2互換のRPC APIとghd CLIで自動化もできる・Windows、macOS、Linux、Androidの4プラットフォームに対応し、Feature Packsというプラグイン機構を持つ",
+    "usage_ideas": "動画、配信アーカイブ、大きなモデルファイルなどを1つのツールでまとめて管理したい人に向いている。aria2互換RPCとCLIがあるため、スクリプトやほかのツールからダウンロードを投げる自動化にも使える。GPL-3.0なので、自社製品に組み込んで配布する場合はライセンス条件に注意が必要。"
+  },
+  "zhouxiaoka/autoclip": {
+    "overview": "ポッドキャスト、インタビュー、講座、ゲーム配信などの長い動画から見どころを自動で選び、字幕、カバー画像、投稿文付きのショート動画を作る、OpusClipのオープンソース代替。デスクトップアプリ、Docker、MCPサーバーとして使え、切り出しとレンダリングはローカルで実行される。",
+    "highlights": "・文字起こしは既存の字幕、ローカルのWhisperやSenseVoice、またはクラウドASRで行い、セグメント選びはクラウドかOllama、LM StudioのLLMが担当し、FFmpegでレンダリングする。完全オフラインでも動き、サブスクリプションは不要・参考クリップの文字、配色、動きをテンプレート化するAI Style Cloner、36種類のテンプレート、OBSと連携したライブ配信リプレイからの切り出しを備える・MCPとCLI(uvx autoclip-mcp)でClaude CodeやCursorから直接クリップを作れる。1時間43分の動画から10本のクリップを約7.5分で作れたという作者のベンチマークもある",
+    "usage_ideas": "ウェビナー、社内勉強会、ポッドキャストの録画から、TikTok、Shorts、Reels向けの切り抜きを低コストで量産するのに向いている。エージェントからMCP経由で呼べるため、録画から切り抜き、投稿文の作成までを自動化するワークフローにも組み込める。有料SaaSの代わりを探している個人クリエイターや小さなチームにとって有力な選択肢。"
+  }
+}
