@@ -1,0 +1,55 @@
+リポジトリ名,主要言語,概要,GitHubURL,Star増分,注目ポイント/要約,活用アイデア/関連性/所感,ライセンス,first commit日
+thesysdev/openui,TypeScript,OpenUIは、LLMにプレーンテキストではなく構造化されたUIをストリーミング生成させるためのフレームワーク非依存な「Generative UI」フレームワークです。独自の軽量言語「OpenUI Lang」を用い、React・Vue・Svelte・Angular・SwiftUI・Jetpack Composeなど多様な環境でモデル出力を段階的にレンダリングできます。,https://github.com/thesysdev/openui,6157,"・コンポーネントライブラリからシステムプロンプトを自動生成し、モデルの出力を許可された部品に制約できる
+・ストリーミング対応のレンダラーにより、トークン到着ごとにUIが更新される
+・JSON出力と比較して最大67%のトークン削減を主張するなど、効率性を重視した設計",チャットボットのUIをテキストだけでなくインタラクティブなUIコンポーネントとして生成したい場合や、Slack/Discord上でリッチなボット応答を作りたい場合に活用できます。生成AIアプリのフロントエンドを動的に組み立てる新しいアプローチとして注目されています。,MIT license,
+VoltAgent/awesome-design-md,,awesome-design-mdは、人気ブランドのWebサイトから抽出した「DESIGN.md」というデザインシステム文書を集めたキュレーションリポジトリです。カラー、タイポグラフィ、コンポーネント、レイアウトなどの規則をMarkdown形式でまとめ、AIコーディングエージェントがそのブランドらしいUIを生成する際の参照資料として使えます。,https://github.com/VoltAgent/awesome-design-md,7360,"・134以上のブランド・サービスのDESIGN.mdを収録し、分野別に整理されている
+・各ファイルはカラー、タイポグラフィ、コンポーネント、レスポンシブ対応など9項目からなる統一フォーマット(Stitch形式)
+・preview.html/preview-dark.htmlによる視覚的なスタイルカタログも付属し、導入が容易",AIコーディングエージェント(Claude CodeやCursorなど)を使ってブランドの世界観に忠実なUIを素早く生成したい場合に活用できます。vibe-codingやデザイントークンの分野で注目を集めており、既存のデザインシステムをAI時代にどう再利用するかの好例と言えます。,MIT license,
+magnitudedev/magnitude,Rust,Magnitudeは、GPUメモリ、システムRAM、SSDにモデルを分散配置することで、一般的なMacやPCでも大規模モデルを動かせるオープンソースの推論エンジンです。Apple Silicon、NVIDIA、AMD、Intel製GPUに加え、CPUのみの環境にも対応しています。デスクトップアプリ、ヘッドレスCLI、Dockerとして実行でき、OpenAI互換APIも提供します。,https://github.com/magnitudedev/magnitude,4609,"・共有レイヤーと高頻度利用のエキスパートをGPU VRAMに置き、次点のエキスパートをRAM、残りをSSDに置く階層型メモリ管理と、GPUが必要とする前にエキスパートを先読みするプリフェッチ機構
+・ダウンロード時にハードウェアごとにカーネルを自動チューニングし、投機的デコード(ドラフトモデル併用)とOSのディスクスワップを使わない読み取り専用のSSDストリーミングで高速化
+・セッションが待機状態になるとKVメモリを縮小し、複数エージェントで共有プレフィックスキャッシュを使えるなど、限られたハードウェアでの効率運用に特化",ハイエンドGPUを持たない個人開発者や研究者が、ローカル環境で大規模なLLMを試したり、Pi、OpenCode、Codexなどのコーディングエージェントと組み合わせて使うのに向いています。llama.cppやOllamaなど既存のローカル推論エンジンと比較されることが多く、メモリ階層管理に特化した点が差別化要素になりそうです。,Apache-2.0 license,
+jesdga95/basalt,C++,BasaltはNVIDIA Blackwell GPUに最適化されたローカル推論エンジンで、OpenAI・Anthropic互換APIを通じてLLMを配信する。VRAMに収まらないMoEモデルのエキスパート部分をシステムRAMにオフロードする機能や、マルチGPU対応も備える。,https://github.com/jesdga95/basalt,2308,"・NVIDIA Blackwell(sm_120/sm_121、DGX Spark・RTX Spark含む)に特化したハードウェア最適化
+・NVFP4やSTQ-Trellis(1.50〜4.00bpw)など専用量子化フォーマットでQwenやDeepSeekなど最新モデル群をサポート
+・PDF・画像・一部モデルでは動画入力までカバーするマルチモーダル対応",最新のBlackwell世代GPUを持つ開発者が、クラウドAPIに依存せず大規模モデルをローカルで動かす用途に向く。llama.cppやvLLMなど既存のローカル推論基盤と比較検討されるケースが多いだろう。,MIT license,
+andrewyng/openworker,Python,OpenWorkerはAndrew Ng氏のチームが開発したAIコワーカーのデスクトップアプリで、調査・文書作成・コードレビューなどの日常タスクを支援する。開発者向けにはRust製エンジンとTypeScript SDKからなるエージェントハーネスも提供し、独自のエージェントアプリを構築できる。,https://github.com/andrewyng/openworker,2660,"・OpenAI・Anthropic・Gemini・OpenRouterやOllama等のローカルモデルまで幅広いプロバイダに対応
+・危険操作には人間の承認が必要な承認ゲートやレビューモデルによる監査証跡など、安全性を重視したガバナンス設計
+・会話やAPIキーを端末内に保持するローカルファースト設計で、クラウド要素はOAuth仲介のみ",個人や企業が機密データを外部に出さずにAIアシスタントを業務に組み込む用途に適する。MCP経由で25以上のコネクタに接続できるため、既存のClaude CodeやOpenAI系エージェントツールの代替・補完として使われる可能性がある。,MIT license,
+Niko1221/Strata,C++,Strataは、コンシューマー向けハードウェアで大規模AIモデルをワンクリックで動かせるアプリで、Windows・Linux・Mac対応のデスクトップ版とターミナル版を提供する。OpenAI・Anthropic互換APIを備え、Claude CodeやCodex CLIなどのコーディングツールから利用できる。,https://github.com/Niko1221/Strata,8593,"・NVIDIA、AMD、Intel Arc、Apple Siliconなど幅広いGPU/環境に対応し、起動時に適合するエンジンを自動取得
+・Qwen3.6やTencent Hy4-Flashなど量子化済みモデルパックをHugging Face等から提供
+・アカウント登録不要・無料で使える手軽さと、6.8万を超えるスター数が示す高い人気",ローカルLLMを試したい一般ユーザーや、自前のGPUでコーディング支援AIを動かしたい開発者に向く。OllamaやLM Studioなど既存のローカル推論ツールと競合・比較される存在になりそうだ。,MIT license,
+stablyai/orca,TypeScript,Orcaは、自分が契約済みのAIサブスクリプション(Claude Code、Codex、Grokなど)を使って複数のCLIコーディングエージェントを並行実行・統括できるデスクトップアプリで、macOS・Windows・Linuxに加えiOS/Androidのコンパニオンアプリも用意している。タスクごとに独立したワークスペース(worktree)を割り当て、コーディネーターエージェントが作業を分割して複数のワーカーエージェントに振り分ける。,https://github.com/stablyai/orca,17969,"・Claude Code、Codex、Grok、Cursor、OpenCodeなど多数のCLIエージェントに対応するエージェント非依存設計
+・リモートOrcaサーバーやSSHホスト、クラウドVM上での実行、スケジュール実行・自動化トリガーをサポート
+・差分からのコミット/PR自動生成やAI変更への注釈機能などGit連携ツールも充実",複数のタスクを同時に自動化したい開発者が使う一方で、1つの契約から多数のボットインスタンスを並行稼働させる使い方は、各AIサービスの利用規約(同時実行数や用途制限など)に抵触する可能性があるため、利用前に各プロバイダの規約を確認した方がよいだろう。LangGraphやAutoGenのようなマルチエージェント編成ツールとも比較されそうだ。,MIT license,
+jundot/omlx,Python,oMLXはApple Silicon Mac向けのLLM推論サーバーで、テキストLLM・VLM・OCR・埋め込み・リランカーなど様々なモデルを配信し、macOSのメニューバーアプリから管理できる。OpenAI・Anthropic互換APIをローカルエンドポイントで提供する。,https://github.com/jundot/omlx,1097,"・mlx-lmのBatchGeneratorによる連続バッチ処理と、メモリとSSDの2段階KVキャッシュで再起動後もプレフィックスを再利用
+・複数モデルの同時配信、LRU退避、アイドルTTL、メモリ上限などきめ細かなリソース管理
+・SwiftUI製ネイティブメニューバーアプリとダッシュボードによる操作性の高さ、Claude Codeなどコーディングエージェントとの連携を想定",Apple Siliconマシンでクラウド課金なしにローカルLLMを動かしたい開発者、特にコーディング支援用途に向く。llama.cppやLM StudioのMac特化・高機能版という位置付けで比較されるだろう。,Apache-2.0 license,
+bitcoin/bitcoin,C++,Bitcoin Coreの統合・開発用リポジトリで、Bitcoinのピアツーピアネットワークに接続してブロックとトランザクションを完全に検証するフルノードソフトウェアを実装している。ウォレット機能とオプションのGUIも含む。,https://github.com/bitcoin/bitcoin,1541,"・自らブロックとトランザクションを検証する完全なフルノード実装で、第三者への信頼を必要としない設計
+・Windows・Linux・macOSの全てでテストされるマルチプラットフォームCI、CMakeビルドとPythonベースの統合テスト
+・libbitcoinkernelという分離可能なコアライブラリを含み、92万超のスターを持つ長年の基盤プロジェクト",暗号資産の基盤インフラそのものであり、個人がフルノードを運用してネットワークの検証に参加したり、他のウォレットやエクスプローラー開発の土台として使われる。LND等のLightning実装やElectrumのような軽量ウォレットとも関連が深い。,MIT license,
+Infisical/infisical,TypeScript,Infisicalは、シークレット・証明書・暗号鍵・特権アクセス・AIエージェントの認証情報を一元管理するオープンソースのセキュリティプラットフォームである。シークレット管理に加えてPKI、KMS、特権アクセス管理(PAM)まで幅広い機能を単一のモノレポで提供する。,https://github.com/Infisical/infisical,2562,"・シークレットのバージョン管理、ローテーション、動的シークレット、Kubernetes Operatorなど実運用向け機能が充実
+・git履歴も含めたシークレットスキャンとコミット前フックによる漏洩防止
+・「Agent Vault」でAIエージェントがプロキシ経由で認証情報を直接保持せずに使える仕組みを提供し、AIエージェント時代のセキュリティ需要を取り込んでいる",企業がVaultやAWS Secrets Managerの代替としてシークレット管理を一本化する用途に加え、AIエージェントに安全にクレデンシャルを渡す基盤としても使われ得る。HashiCorp VaultやDoppler等と比較検討される立ち位置にある。,,
+anthropics/formal-math,Lean,Anthropicが公開している、Lean 4で記述された形式的数学の証明集です。各サブディレクトリは独立したLakeプロジェクトとして、Palomar提出テンプレートの形式に従い、リーマンゼータ関数の零点や3SUM、計算複雑性、格子暗号、不変部分空間問題など、著名な未解決問題や最新論文の主張をLeanで機械的に検証しています。,https://github.com/anthropics/formal-math,750,"・一部の証明はClaudeが生成・寄与したものとして明記されており、AIによる形式的証明の実例集になっている
+・PRごとにCIが変更されたプロジェクトのみをビルドし、sorryの有無やcomparatorによる受理チェックを自動実行する仕組みを持つ
+・リーマン予想関連や計算複雑性理論などトップレベルの数学的主張を扱うため大きな注目と議論を呼んでいる",AIが生成した数学的証明の検証可能性を検討する教材や研究の出発点として活用できます。Lean/Mathlibを使った形式手法に興味がある研究者や学生が、実際の高度な証明の構造を学ぶ参考にもなります。証明の主張が本当に正しいかはコードとCI結果を自分で確認する必要がある点は留意すべきです。,Apache-2.0 license,
+cursor/plugins,TypeScript,Cursorの公式プラグイン仕様と、Gmail・GitHub・Salesforceなど多数のサードパーティ連携を含む公式プラグイン集です。各プラグインは`.cursor-plugin/plugin.json`マニフェストを持つ独立したディレクトリとして管理され、ルートの`marketplace.json`でカタログ化されています。,https://github.com/cursor/plugins,1758,"・開発ツール、業務効率化、SaaS連携など幅広いカテゴリの公式プラグインを一括管理するマーケットプレイス構造
+・ブランチレビュー用のThermosやプラグイン作成用のCreate Pluginなど、開発者向けプラグインも同梱
+・スター2万超・コミット数969件と活発な開発が続いており、Cursorエコシステムの拡大を象徴するリポジトリ",Cursorを使う開発チームが、既存プラグインを導入して外部サービス連携を素早く構築したり、仕様を参考に自社向けプラグインを自作する際の雛形として利用できます。AIコーディングエージェント向けの拡張機能設計のベストプラクティス集としても参照価値があります。,,
+ArnasDon/wacrm,TypeScript,WhatsApp Business APIを基盤とした、セルフホスト型のCRMテンプレートです。共有受信箱、連絡先管理、Kanban形式の商談パイプライン、一斉配信(ブロードキャスト)、ノーコード自動化などを備え、フォークして自社向けにカスタマイズ・デプロイすることを前提に設計されています。,https://github.com/ArnasDon/wacrm,1118,"・Next.js 16 / React 19 / Supabase(Postgres・Auth・Storage・RLS)というモダンな構成で、Dockerやワンクリックデプロイにも対応
+・ビジュアルビルダーによるノーコード自動化や、自分のAPIキーで使えるAI返信アシスタント、スコープ付きAPIキー・MCPサーバーなど拡張性の高い機能を搭載
+・無料でMITライセンスのWhatsApp CRMという位置づけが、特に中小企業やインディー開発者から支持を集めている",中小企業のカスタマーサポートや営業チームが自社運用のWhatsApp CRMを素早く立ち上げる土台として使えます。なお、ブロードキャスト機能で大量の自動送信を行う際は、WhatsApp(Meta)が定める公式テンプレート承認や自動・一斉送信に関する利用規約を踏まえた運用が必要になる点は留意したいところです。,MIT license,
+tt-a1i/archify,JavaScript,アイデアや計画、既存のコードベースを、インタラクティブな図や1ページの説明資料に変換するAIエージェント向けスキルです。アーキテクチャ図やシーケンス図など10種類の図、リポジトリの依存関係や結合度を可視化するArchitecture Diagnosis、動画出力やPRウォークスルー機能を備えています。,https://github.com/tt-a1i/archify,4378,"・Claude Code、Codex、Cursor、OpenCode、GitHub Copilotなど主要なAIコーディングエージェントに組み込めるスキル形式で提供
+・ゼロ依存のNode.js CLIと型付きJSON中間表現により、自己完結したHTML/SVGの図を生成
+・スター10万超という圧倒的な人気を集め、AIにコードベースや計画を「説明させる」新しいワークフローとして注目されている",複雑なシステムのアーキテクチャをチームや顧客に説明する資料作成、PRレビュー時の変更点の可視化、オンボーディング資料の自動生成などに活用できます。Mermaidなど従来の図生成ツールと比べ、エージェント統合と多様な図タイプを強みとした差別化が図られています。,"Apache-2.0 license, MIT license",
+mvanhorn/last30days-skill,Python,Reddit、X、YouTube、TikTok、Hacker News、Polymarketなど15以上のソースを横断して直近30日の話題を調査する、AIエージェント向けのソーシャル検索スキルです。収集した結果をエンゲージメントでスコアリングし、AIが1つのブリーフにまとめます。,https://github.com/mvanhorn/last30days-skill,3451,"・「Googleは編集者を集約するが、/last30daysは人々を検索する」という思想のもとSNS・フォーラム横断の検索に特化
+・Reddit・HN・Polymarket・GitHubはゼロコンフィグで利用可能、他ソースはAPIキー連携で拡張可能
+・スター8万超と急成長しており、Claude Code・Codex・Gemini CLIなど多数のAIツールへの導入パスを用意している点が支持を集めている",市場調査やトレンド分析、競合動向のウォッチ、SNS上の反応を踏まえたコンテンツ企画などに利用できます。Perplexityのような検索AIと比べ、SNS・フォーラムの「生の声」をエンゲージメントベースで拾う点が特徴で、ソーシャルリスニング用途との相性が良いと考えられます。,MIT license,
+figma/mcp-server-guide,Python,Figma公式のMCPサーバーの使い方を解説するガイドリポジトリです。AIコーディングエージェントをFigmaに接続し、選択したフレームからコードを生成したり、変数・コンポーネント・レイアウトなどのデザイン情報を抽出する方法を説明しています。,https://github.com/figma/mcp-server-guide,268,"・VS Code、Cursor、Claude Code、Gemini CLIなどStreamable HTTP対応エディタ向けのセットアップ手順を網羅
+・Code Connectや、リモートサーバー限定のキャンバスへの書き込み機能など、デザインとコードを橋渡しする機能を紹介
+・デザインとAIコーディングを繋ぐMCP活用のベストプラクティス集として、Figmaユーザーの間で参照価値が高い",デザイナーとエンジニアが協働するプロジェクトで、Figmaのデザインを直接AIエージェントにコード化させるワークフロー構築の手引きとして活用できます。プロンプトの書き方や大きな選択範囲の分割など実践的なコツも含まれており、既存のFigma-to-code連携ツールと組み合わせた活用も考えられます。,,
+Asymptote-Labs/agent-beacon,Go,Beaconは、AIコーディングエージェント向けのオープンソースでローカルファーストな記憶レイヤーです。Claude Code、Cursor、Codexなど20以上のハーネスからセッション履歴を収集し、ワークフローや修正、デバッグパターンを抽出して再利用可能な知識として蓄積します。これにより、あるエージェントが解決した問題を別のエージェントがゼロから学び直す必要がなくなります。,https://github.com/Asymptote-Labs/agent-beacon,654,"・MCPやAgent Skills経由でエージェント間に共有メモリを提供し、知識が時間とともに積み重なる設計
+・プロンプト、応答、ツール実行、承認、トークン使用量などをJSONL形式でローカルに記録し、データの所有権をユーザー側に残す
+・ローカルダッシュボードでのセッション再生(トレース・レンズ)に加え、Beacon CloudやSIEMへの転送にも対応",複数のAIコーディングツールを併用する開発チームが、ツール間で蓄積した知見を共有するための基盤として活用できます。CI環境やエージェントSDK、LLMゲートウェイのログ集約・監査にも応用でき、組織のAIエージェント運用のナレッジベース構築に向いています。,MIT license,
+kunkundi/crossdesk,C++,CrossDeskは、Webクライアントからのアクセスにも対応した軽量・クロスプラットフォームのリモートデスクトップソフトウェアです。Windows・macOS・Linuxのデスクトップに加え、iOS・Androidのコントローラー、ブラウザのみで使えるWebクライアント、CLIやAgent/MCPサービスまで幅広いアクセス手段を提供します。,https://github.com/kunkundi/crossdesk,2241,"・9桁のデバイスIDやLAN内IP直接指定での接続に対応し、クラウドのシグナリングサーバーなしでも利用可能
+・H.265/H.264/AV1のコーデック選択とハードウェアアクセラレーション、SRTPによるメディア暗号化、自己ホスト型のシグナリング/TURNサーバーに対応
+・AIエージェントがリモートPCを観察・操作できるAgent/MCPサービスを搭載し、手動での操作引き継ぎも可能",個人や企業が自前のサーバーで動かすプライベートなリモートデスクトップ基盤として利用でき、TeamViewerやAnyDeskの代替になります。AIエージェントによるリモート操作(MCP連携)という特徴から、エージェントに実機操作を行わせる自動化シナリオにも応用できそうです。,GPL-3.0 license,
