@@ -1,0 +1,12 @@
+rank,repository,url,description,language,stars_total,forks_total,stars_period,since,language_filter,scraped_at,license,first_commit_date
+1,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,16825,2971,1685,daily,,2026-12-16T00:00:00+00:00,Apache-2.0 license,
+2,heygen-com/hyperframes,https://github.com/heygen-com/hyperframes,"Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",TypeScript,107445,10132,3193,daily,,2026-12-16T00:00:00+00:00,Apache-2.0 license,
+3,NousResearch/hermes-agent,https://github.com/NousResearch/hermes-agent,The agent that grows with you,Python,273234,62608,672,daily,,2026-12-16T00:00:00+00:00,,
+4,horizon-rust/horizon,https://github.com/horizon-rust/horizon,Minecraft 26.3 rewritten in Rust.,Rust,14299,2570,1216,daily,,2026-12-16T00:00:00+00:00,,
+5,twobirdsfly/Hentai-Park,https://github.com/twobirdsfly/Hentai-Park,"Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, offline downloads and privacy controls.",TypeScript,17963,2088,2654,daily,,2026-12-16T00:00:00+00:00,AGPL-3.0 license,
+6,obra/superpowers,https://github.com/obra/superpowers,An agentic skills framework & software development methodology that works.,Shell,338799,30220,588,daily,,2026-12-16T00:00:00+00:00,MIT license,
+7,mksglu/context-mode,https://github.com/mksglu/context-mode,"Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context.",JavaScript,41436,2739,968,daily,,2026-12-16T00:00:00+00:00,,
+8,shiyu-coder/Kronos,https://github.com/shiyu-coder/Kronos,Kronos: A Foundation Model for the Language of Financial Markets,Python,49575,8287,76,daily,,2026-12-16T00:00:00+00:00,MIT license,
+9,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,348736,29618,953,daily,,2026-12-16T00:00:00+00:00,MIT license,
+10,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,2096,232,621,daily,,2026-12-16T00:00:00+00:00,MIT license,
+11,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,9386,1202,106,daily,,2026-12-16T00:00:00+00:00,,
