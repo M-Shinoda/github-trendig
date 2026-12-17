@@ -1,0 +1,13 @@
+rank,repository,url,description,language,stars_total,forks_total,stars_period,since,language_filter,scraped_at,license,first_commit_date
+1,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,10409,1280,620,daily,,2026-12-17T00:00:00+00:00,,
+2,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,2731,294,825,daily,,2026-12-17T00:00:00+00:00,MIT license,
+3,heygen-com/hyperframes,https://github.com/heygen-com/hyperframes,"Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",TypeScript,108977,10156,2118,daily,,2026-12-17T00:00:00+00:00,Apache-2.0 license,
+4,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,from vibe coding to agentic engineering - practice makes claude perfect,HTML,71613,7046,753,daily,,2026-12-17T00:00:00+00:00,MIT license,
+5,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,349936,29679,1313,daily,,2026-12-17T00:00:00+00:00,MIT license,
+6,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,18254,3137,2614,daily,,2026-12-17T00:00:00+00:00,Apache-2.0 license,
+7,Zaneris/passenger,https://github.com/Zaneris/passenger,"An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, a debugger with Hot Reload, a CPU and memory profiler, XAML tooling, and an MCP server for coding agents.",C#,1966,143,523,daily,,2026-12-17T00:00:00+00:00,MIT license,
+8,horizon-rust/horizon,https://github.com/horizon-rust/horizon,Minecraft 26.3 rewritten in Rust.,Rust,14947,2518,1040,daily,,2026-12-17T00:00:00+00:00,,
+9,jamwithai/production-agentic-rag-course,https://github.com/jamwithai/production-agentic-rag-course,,Python,11025,2363,173,daily,,2026-12-17T00:00:00+00:00,MIT license,
+10,vllm-project/vllm-ascend,https://github.com/vllm-project/vllm-ascend,Community maintained hardware plugin for vLLM on Huawei Ascend,Python,3410,3055,6,daily,,2026-12-17T00:00:00+00:00,Apache-2.0 license,
+11,aquasecurity/trivy,https://github.com/aquasecurity/trivy,"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",Go,40576,1072,48,daily,,2026-12-17T00:00:00+00:00,Apache-2.0 license,
+12,gofiber/fiber,https://github.com/gofiber/fiber,⚡️ Express inspired web framework written in Go,Go,40769,2240,33,daily,,2026-12-17T00:00:00+00:00,MIT license,

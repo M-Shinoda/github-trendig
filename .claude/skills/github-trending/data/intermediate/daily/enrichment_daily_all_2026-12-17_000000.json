@@ -1,0 +1,62 @@
+{
+  "shanraisshan/claude-code-best-practice": {
+    "overview": "Claude Codeのベストプラクティスを体系的にまとめたリファレンスリポジトリで、サブエージェント・コマンド・スキル・フック・MCPサーバー・プラグイン・設定・メモリ管理など主要機能を一覧表形式で解説している。vibeコーディングからエージェント駆動の開発(agentic engineering)への移行を掲げている。",
+    "highlights": "・Agent Teams、Auto Mode、Channels、Routines、スケジュールタスクなど最新のベータ機能も含めて網羅的に整理\n・Matt Pocock SkillsやSuperpowers、Spec Kit、BMAD-METHODなどコミュニティのワークフローを比較し、Research→Plan→Execute→Review→Shipという共通パターンを抽出\n・Command→Agent→Skillというオーケストレーションパターンや、Codex・Geminiなど他モデルとの併用手法まで扱う実践的な内容",
+    "usage_ideas": "Claude Codeを本格的に使い込みたい開発者が、機能の全体像と実装例をまとめて把握するための学習・リファレンス資料として役立つ。社内でのClaude Code導入ガイドラインやオンボーディング資料のベースにもしやすい。"
+  },
+  "Zaneris/passenger": {
+    "overview": "Avaloniaで構築されたC#/.NET向けのオープンソースIDEで、Windows・macOS・Linuxで動作する。Roslynベースのエディタ、Hot Reload対応デバッガー、CPU/メモリプロファイラー、XAMLツール、コーディングエージェント向けMCPサーバーなどを統合している。",
+    "highlights": "・ICorDebugベースのデバッガーとEventPipeベースのプロファイラーを内蔵し、呼び出しの巻き戻し(step back)やフレームグラフ表示まで対応\n・Avalonia/WPF/.NET MAUI/WinUIのXAMLライブプレビューとHot Reload、Dockerやアスパイア(Aspire)アプリホストのデバッグ・プロファイリングも可能\n・Godot 4のC#/GDScriptのデバッグや、DB DeckによるマルチDBブラウジングなど、幅広い開発ワークフローを単一IDEでカバー",
+    "usage_ideas": "Visual StudioやRiderに代わる軽量なクロスプラットフォームC# IDEとして、特にLinux/macOSの.NET開発者にとって選択肢になり得る。MCPサーバーを通じてAIコーディングエージェントにビルド・テスト・デバッグ・プロファイリングを行わせる統合開発環境としての活用が期待される。"
+  },
+  "gofiber/fiber": {
+    "overview": "Express.jsに着想を得た、Go言語向けの高速Webフレームワークです。高性能HTTPエンジンFasthttpをベースに構築されており、低メモリ消費と高速なルーティングを重視した設計になっています。",
+    "highlights": "・名前付きパラメータ・オプショナルセグメント・ワイルドカードに対応した柔軟なルーティングと、Next()によるミドルウェアチェーン\n・CORS、CSRF、圧縮(gzip/brotli/zstd)、レート制限、セッション管理などの組み込みミドルウェアが充実\n・WebSocket、Socket.io、Server-Sent Eventsによるリアルタイム通信をサポートし、標準net/httpハンドラとの相互運用も可能",
+    "usage_ideas": "Node.js/Express経験者がGoへ移行する際の学習コストを下げるフレームワークとして根強い人気があり、高トラフィックなAPIサーバーやマイクロサービスの構築に適しています。標準net/httpベースのEchoやGinと並ぶ選択肢で、Fasthuttp採用による性能面の優位性と、v2からv3への移行CLIが提供されるなど開発者体験への配慮が継続的な支持につながっています。"
+  },
+  "mattpocock/skills": {
+    "overview": "著名な開発者Matt Pocock氏が自身の`.agents`ディレクトリから公開した、Claude Code・Codex・GitHub Copilot・Gemini CLIなどのコーディングエージェント向け再利用可能スキル集である。ユーザーとの認識合わせ、共通語彙の維持、TDDのようなフィードバックループ、コードベース設計の改善を目的としたスキル群を提供する。",
+    "highlights": "・`grill-me`や`grill-with-docs`など、設計が固まるまでユーザーに質問を重ねる対話型スキルを収録し、用語集やADRの維持管理も自動化\n・`tdd`によるレッドグリーンリファクタリングや`diagnosing-bugs`の段階的デバッグプロセスなど、実務的な開発ワークフローを標準化\n・プラグインまたは`npx skills`インストーラで導入でき、リポジトリごとに`/setup-matt-pocock-skills`で初期設定する仕組みが整っている",
+    "usage_ideas": "既存のCLAUDE.mdやカスタムスキルを自作する手間を省き、実績あるエージェント運用ノウハウをすぐに取り込める点で実用性が高い。前述のclaude-code-best-practiceでも紹介されているように、エージェント駆動開発のワークフローのデファクトスタンダードの一つになりつつある。"
+  },
+  "openai/plugins": {
+    "overview": "OpenAIが公開しているCodexプラグインのサンプル集で、各プラグインは`plugins/<name>/`ディレクトリに`.codex-plugin/plugin.json`マニフェストを添えて配置されている。Figma、Notion、iOS/macOSアプリ開発、Webアプリ開発、Expo、Netlify、Remotion、Google Slidesなど、用途別の公式・準公式プラグイン例を多数収録している。",
+    "highlights": "・スキル、MCP連携、エージェント、コマンド、フック、アセットといった構成要素を組み合わせてプラグインを定義できる拡張性の高い仕組みを採用\n・デフォルトのマーケットプレイス定義(`.agents/plugins/marketplace.json`)とAPIキー利用者向けの別定義を分離管理\n・316コミット・97件のPRを経て10.4kスター・1.3kフォークを獲得しており、Codexエコシステムの拡張標準として急速に注目を集めている",
+    "usage_ideas": "Codexやその他のコーディングエージェント向けに、デザインツールや外部SaaSとの連携プラグインを自作する際のリファレンス実装として活用できる。Claude Codeのプラグイン/スキル機構と発想が近く、両エコシステムの機能比較や相互運用の検討材料としても有用である。"
+  },
+  "vllm-project/vllm-ascend": {
+    "overview": "高速LLM推論エンジンvLLMをHuawei Ascend NPU上で動作させるための、コミュニティ主導のハードウェアプラグインです。vLLM本体のハードウェアプラガブル設計に沿って別リポジトリとして開発されており、DenseトランスフォーマーやMoE、埋め込み、マルチモーダルモデルなど幅広いモデルタイプに対応します。",
+    "highlights": "・vLLM本体を改造(フォーク)せず、プラグイン方式でAscend対応を追加するアーキテクチャを採用\n・Atlas 800I A2/A3、Atlas 300I Duo、950PR/950DTなど複数のAscend NPUシリーズをサポート対象として明記\n・vLLM本体のバージョンに追随するmainブランチと、特定バージョン向けのreleasesブランチを並行運用し、大規模Expert Parallelismなど最新機能にも追従",
+    "usage_ideas": "NVIDIA GPU以外の選択肢としてHuawei Ascendハードウェアで大規模言語モデルを推論したい企業・研究機関にとって、vLLMのエコシステムをそのまま活用できる実用的な橋渡しとなります。中国国内などNVIDIA GPU調達が制約される環境でのLLM基盤構築に直結するテーマであり、トレンド入りの背景には同地域でのAI基盤整備需要の高まりがあると考えられます。"
+  },
+  "BitterSecurity/Decepticon": {
+    "overview": "許可されたレッドチーム演習(ペネトレーションテスト)向けに設計された自律型ハッキングエージェントで、偵察・侵入・権限昇格・横展開・C2運用といった多段階の攻撃チェーンをオペレーターが承認したターゲットとルールオブエンゲージメントの範囲内で実行する。単純な脆弱性スキャナーではなく、攻撃シナリオ全体を自動化する点が特徴である。",
+    "highlights": "・キルチェーンの各フェーズに対応する16種の専門エージェントが、分離されたKali Linuxサンドボックス環境内でコマンドを実行する設計\n・LiteLLM・PostgreSQL・LangGraphによる常時稼働の管理プレーンと、Sliver C2やBloodHound CEなどを必要時のみ起動する動的ワークロードプレーンを分離したアーキテクチャ\n・XBOWの検証チャレンジで104問中102問(98.08%)成功と報告されており、Claude Code/Codex向けMCPサーバーやSDKとしても利用可能",
+    "usage_ideas": "本ツールは対象システムの所有者から明示的な書面許可を得た正規のレッドチーム演習・侵入テストにおいてのみ使用されるべきものであり、無許可のシステムへの攻撃には絶対に使用してはならない。許可された検証環境では、AIエージェントによる攻撃シナリオの自動実行と、その結果を防御改善に還元する仕組み(Offensive Vaccineループ)の検証に活用できる。"
+  },
+  "aquasecurity/trivy": {
+    "overview": "Aqua Securityが開発するオールインワンのセキュリティスキャナーで、コンテナイメージ、ファイルシステム、Gitリポジトリ、仮想マシンイメージ、Kubernetesクラスタなど多様な対象を一括でスキャンできます。既知の脆弱性(CVE)だけでなく、設定ミス(IaC)、シークレット漏洩、ソフトウェア構成(SBOM)、ライセンス情報まで検出する統合型ツールです。",
+    "highlights": "・単一のCLIコマンドで脆弱性・シークレット・設定ミス・SBOM・ライセンスといった複数種類のスキャンを横断的に実行可能\n・GitHub Actions連携、Kubernetesオペレーター、VS Code拡張など豊富なCI/CD・開発環境統合を提供\n・Homebrew・Docker・バイナリ配布など導入経路が充実しており、既存のDevSecOpsパイプラインに組み込みやすい",
+    "usage_ideas": "コンテナやIaC、ソースコードリポジトリを扱う開発・運用チームが、CI/CDパイプラインに組み込んでセキュリティチェックを自動化する用途に直結します。SnykやGrype、Checkovなど類似ツールと比べ対象範囲の広さと統合のしやすさが強みで、サプライチェーンセキュリティ対策の標準ツールの一つとして継続的に利用されています。"
+  },
+  "jamwithai/production-agentic-rag-course": {
+    "overview": "「The Mother of AI Project」シリーズの一環として提供される、7週間構成の実践的なAgentic RAG(検索拡張生成)学習コースです。arXiv論文を自動収集・インデックス化し、研究者の質問に答えるリサーチアシスタントを題材に、キーワード検索からベクトル検索、ローカルLLM、エージェント的ワークフローまで段階的に学べます。",
+    "highlights": "・Docker Compose・FastAPI・PostgreSQL・Apache Airflowによる本番運用を意識したインフラ構成と、OpenSearchを用いたBM25+ベクトルのハイブリッド検索(RRFで統合)\n・最終週ではLangGraphによるエージェントワークフローを実装し、ガードレール・関連性評価・クエリ書き換え・適応的検索などの高度なRAG技術を扱う\n・LangfuseによるトレーシングやRedisキャッシュなど、可観測性・パフォーマンス面の実運用ノウハウも教材化",
+    "usage_ideas": "社内ドキュメント検索や論文調査支援など、実務で使えるRAGシステムを自力で構築したいエンジニアの学習教材として有用です。LangChain/LangGraph系の他のRAGチュートリアルと比べ、Airflowによるデータパイプライン運用まで含む点が特徴で、プロトタイプから本番志向の構成への橋渡しとして活用できます。"
+  },
+  "heygen-com/hyperframes": {
+    "overview": "AI動画生成スタートアップHeyGenが公開したオープンソースの動画編集フレームワークで、動画をHTML/CSS/JavaScriptとして記述し、決定論的にMP4へレンダリングできる。自前の映像素材の編集や、既存動画のAIによるリメイクにも対応する。",
+    "highlights": "・ヘッドレスChromeで各フレームをシークしFFmpegでエンコードすることで、同じ入力から常に同じ出力を得られる決定論的レンダリングを実現\n・Claude Code・Codex・Cursor・Gemini CLI向けのスキルを用意し、エージェントが企画・実装・プレビュー・レンダリングまで一貫して支援できる\n・GSAP・CSS・Lottie・Three.js等のアニメーション手法に対応し、AWS Lambdaによる分散レンダリングもサポート",
+    "usage_ideas": "React不要でHTML/CSSの知識だけで動画を量産できるため、マーケティング動画や字幕付きSNS動画の自動生成パイプラインに組み込みやすい。Remotion等の既存のコードベース動画生成ツールの対抗馬であり、特にAIエージェントとの親和性を重視した設計が差別化点になっている。"
+  },
+  "danieldaeschle/rusty-teams": {
+    "overview": "Rustで書かれた非公式のMicrosoft Teamsチャットクライアントで、Windows・Linux・macOSで動作するネイティブアプリである。Teams Web版と同じAPIを利用し、チャット、チャンネル、通話・会議、カレンダー連携など主要機能をカバーしている。",
+    "highlights": "・UIにGPUIフレームワーク、ローカルキャッシュと全文検索にSQLite(FTS5)、通話にlibwebrtcを採用した本格的なネイティブ実装\n・コーディングエージェントが許可されたチャットを読んで返信案を提案できるオプトインのローカルMCPサーバーを搭載\n・サインインにはChrome DevTools Protocolで操作する隠しブラウザページを利用し、パスワードを直接扱わない設計",
+    "usage_ideas": "公式クライアントが重い、あるいはLinuxサポートが弱いという不満を持つユーザー向けの軽量な代替として使える。MCPサーバー機能を使えば、エージェントにTeamsのやり取りを監視・要約させたり、下書き返信を生成させたりする業務自動化の基盤にもなり得る。"
+  },
+  "horizon-rust/horizon": {
+    "overview": "Minecraft Java Edition 26.3互換のゲームクライアント・サーバーをRustでゼロから再実装した非公式プロジェクトです。既存のMinecraftワールドやサーバーに接続でき、バニラ版と変わらないセーブデータ互換性を持ちながら、サバイバル・クリエイティブ・ハードコアの各モードをサポートします。本プロジェクトはMojang/Microsoftとは無関係のクリーンルーム実装であり、同社の公認を受けたものではなく、著作権のある純正ゲームアセットは同梱していません(実行には利用者自身が購入したMinecraft Java Edition 26.3が必要です)。",
+    "highlights": "・描画エンジンにwgpu/Vulkanを採用し、HDRやダイナミックライト、最大1024チャンク先までの地形描画に対応\n・開発元のベンチマークでは、Mod入りJava版比で起動が約3.5倍高速、Sodium導入Java版比でFPSが38%向上と報告(特定環境での計測値)\n・低メモリ・高速起動を謳う専用サーバー実装と、既存Mod移植向けのRust製Mod APIを独自に用意",
+    "usage_ideas": "低スペック環境でも軽快に動くMinecraft互換クライアント/サーバーとして、既存コミュニティサーバーへの接続や自前ホスティングに利用できそうです。RustによるゲームエンジンやネットワークコードのOSS実装例としても参考価値が高く、Mod開発者にとってはRust APIを使った移植の検証対象になり得ます。"
+  }
+}
