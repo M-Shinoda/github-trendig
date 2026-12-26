@@ -1,0 +1,72 @@
+{
+  "ccch1mneyyy/dsh-Go": {
+    "overview": "DeepSeek Harness(DSH)やClaude Code、Codexなどのコーディングエージェントを、スマートフォンやPCから使うためのコミュニティ製クライアント。端末上での実行に加え、SSHやLANゲートウェイ経由でPCを遠隔操作できる。DeepSeekとは無関係の非公式プロジェクト。",
+    "highlights": "①複数エージェントを1アプリで扱え、モデルのAPIキーを共有できる ②別端末のエージェントが分担する「Agent Hive」(権限と承認キュー付き) ③Android/iOS/HarmonyOS/Windows/macOS/Linux対応",
+    "usage_ideas": "外出先から自宅や職場のPCのエージェントに指示・承認する使い方が考えられる。実データに影響しうるため、安全設定は有効のまま検証環境で試すのがよい。"
+  },
+  "google-gemini/demolab": {
+    "overview": "Geminiのモデルデモを作成・再現するためのスキル、プロンプト、スクリプト集。調査、フロントエンドデザイン、パララックスサイト制作、図解の4スキルを含む。Google公式サポート製品ではない。",
+    "highlights": "①deep-researchは並列サブエージェントで調査し引用付きレポートを作成 ②Nano Banana 3の画像生成とPlaywrightの自動QAを使うデモ手順 ③Claude Code/Cursor/Codex/Antigravityに導入可",
+    "usage_ideas": "Geminiチームの指示の書き方を学ぶ教材として使えそう。deep-researchとresearch-visualsで調査から図解資料までを試せる。"
+  },
+  "alibaba/open-code-review": {
+    "overview": "Gitの差分やファイル全体をLLMでレビューするCLIツール。Alibaba社内のレビュー支援ツールが起源で、行単位の指摘を出力する。",
+    "highlights": "①決定的な処理とLLMエージェントのハイブリッド構成 ②NPE、スレッド安全性、XSS、SQLインジェクション等の組み込みルール ③OpenAI/Anthropic互換API対応、CI/CD連携",
+    "usage_ideas": "PRの一次レビューをCIに組み込む用途が考えられる。引き継いだコードはscanで全ファイル点検できる。"
+  },
+  "mlflow/mlflow": {
+    "overview": "エージェント、LLMアプリ、機械学習モデルを開発・運用するOSS基盤。トレース、評価、プロンプト管理、AIゲートウェイ、実験管理、モデルレジストリを備え、自前ホスト可能。",
+    "highlights": "①OpenTelemetryベースで60以上のフレームワーク等を自動計装 ②LLM judgeを含む評価とプロンプトの版管理・自動最適化 ③ゲートウェイでレート制限・フォールバック・コスト管理",
+    "usage_ideas": "`uvx mlflow server`と自動ログで既存LLMアプリの挙動をすぐ可視化できる。ML実験管理とLLM監視を統合したいチーム向き。"
+  },
+  "nextlevelbuilder/ui-ux-pro-max-skill": {
+    "overview": "AIコーディングアシスタントにUI/UXの設計知識を与えるスキル。要件からスタイル、配色、タイポグラフィ、ページ構成、アンチパターンを含むデザインシステムを生成する。",
+    "highlights": "①UIスタイル約80種、配色194、フォント組合せ74、UXガイドライン141等のカタログ ②Python標準ライブラリのみ・通信なしでBM25検索 ③Claude Code/Cursor/Windsurf/Copilot等に対応",
+    "usage_ideas": "デザイナー不在の個人開発や試作で画面設計の初期案づくりに使えそう。DTCG/CSSのデザイントークン出力で既存実装にも取り込みやすいと推測。"
+  },
+  "kalil0321/reverse-api-engineer": {
+    "overview": "Webサイト操作時の通信を記録し、LLMで型付きAPIクライアントを生成するツール。人が操作する手動モードとAIエージェントが操作するモードがある。",
+    "highlights": "①通信をHARに保存しPython/TypeScript/Go等のクライアントを生成 ②CLIやMCPサーバー生成、複数サイト一括処理 ③認証情報を伏せてモデルに渡す「isolated」モード",
+    "usage_ideas": "公開APIがないサイトのデータ取得の試作に使えそう。生成コードの事前確認と対象サイトの利用規約への注意が必要。"
+  },
+  "Gamer92000/echo-dot-assist": {
+    "overview": "古いAmazon Echo(Echo Dot 3/2、Echo 2)をHome Assistantのローカル音声サテライトに変えるプロジェクト。Amazonのマイク処理とウェイクワードは残し、Alexaのソフトを小型のC製デーモンに置き換える。",
+    "highlights": "①ESPHome/Wyomingで通信しクラウド不使用 ②Music Assistantのマルチルーム再生、Bluetoothスピーカー/プロキシ対応 ③眠っているEchoの再利用が関心を集めた可能性(推測)",
+    "usage_ideas": "不要なEchoをプライバシーを保てる音声端末にできる。初期化とブートローダー解除が必要で文鎮化の恐れがあり、コードはAI支援で書かれ未監査。"
+  },
+  "ccch1mneyyy/dsh-TUI": {
+    "overview": "DeepSeek Harness(DSH)向けのターミナルUIプラグイン。ClaudeやCodex、複数のACPエージェントにも対応し、1画面でバックエンドを切り替えられる。",
+    "highlights": "①思考のストリーミング表示、左右差分カード、Agent Teams対応 ②マウス操作、Kitty/Sixel画像、Mermaid・LaTeX描画 ③TypeScript+React+Ink製でnpm導入",
+    "usage_ideas": "複数エージェントをターミナルでまとめたい場合に向く。Windowsの既定プロファイルはファイル全権限・承認なしのため、機密情報を扱う前に設定を厳しくすべき。"
+  },
+  "pydantic/monty": {
+    "overview": "AIが書いたPythonコードを実行するRust製の安全なサンドボックス。ファイル・環境変数・ネットワークには、明示的に渡した関数やマウント経由でのみアクセスできる。",
+    "highlights": "①コンテナ型の遅延やコストを避け、起動済みプールから1ms未満で開始(公称値) ②リソース制限とスナップショット、Pydantic AIのCode Mode対応 ③Python/JS・TS/Rustから利用可",
+    "usage_ideas": "LLMエージェントにコードでツールを呼ばせる実行基盤に使えそう。CPythonとの互換範囲は未確認なので導入前に確認を。"
+  },
+  "armanlife/arman-vpn-client": {
+    "overview": "Mozillaアカウントを使いMozillaのサーバー経由で通信する非公式のFirefox VPNクライアント。Android/Windows/macOS/Linux対応で、Mozillaの開発・推奨ではない。",
+    "highlights": "①月50GBまで無料(README記載) ②TLSフラグメント化、上流SOCKS5、中継サーバー等の検閲回避機能 ③Flutter+Go製、quic-goとuTLSを使用",
+    "usage_ideas": "実装例として参考になる。非公式アプリにアカウントと通信を預けることになり、インストールはmainブランチからbashに直接流す方式のため利用は慎重に。"
+  },
+  "thesysdev/openui": {
+    "overview": "AIモデルの出力からUIを生成するフレームワーク。コンポーネントライブラリを定義するとモデル向け指示が生成され、ストリーミング出力がそのまま描画される。",
+    "highlights": "①独自言語OpenUI LangでJSON比最大67%のトークン削減(公称値) ②React/Vue/Svelte/Angular/SwiftUI/Jetpack Compose対応 ③Slack/Teams内の操作可能メッセージも生成",
+    "usage_ideas": "チャットボットの回答をグラフ・表・フォームで返したい場面に使えそう。部品を許可リストで定義でき、社内ツールにも向くと推測。"
+  },
+  "BerriAI/litellm": {
+    "overview": "100以上のLLMプロバイダーをOpenAI形式などの共通インターフェースで呼べるAIゲートウェイ。Python SDKとしても共有プロキシとしても使える。",
+    "highlights": "①仮想キー、コスト追跡、ガードレール、負荷分散、管理画面 ②Rustコア+Python SDK、1k RPSでP95 8ms(公称値) ③A2AとMCPツールに対応",
+    "usage_ideas": "複数LLMを併用する組織のAPIキーと料金の一元管理に使えそう。アプリを変えずにモデルを比較・切替できる。"
+  },
+  "0x0funky/agent-sprite-forge": {
+    "overview": "依頼文から2Dゲーム素材を作るエージェントスキル集。Claude Code/Codex/Grok/Antigravity対応で、v1.0ではブラウザで遊べるゲームも生成できるとしている。",
+    "highlights": "①承認した静止画を元に待機・歩行・攻撃などの動作一式を生成 ②Tiled/Godot/LDtk/Aseprite向けに書き出し ③性能値やデモは作者環境の結果で独立検証は未確認",
+    "usage_ideas": "ゲーム試作やジャムの仮素材づくりに使えそう。APIキー等が必要なので料金と生成物の権利条件を確認したい。"
+  },
+  "pingdotgg/t3code": {
+    "overview": "自分のマシンで動くコーディングエージェントを、デスクトップ・Web・スマートフォンから操作するツール。Claude Code、Codex、OpenCode、ACP対応エージェントをサポート。",
+    "highlights": "①手持ちの契約をそのまま使い、トークン再販なし ②スレッド途中のモデル切替、エージェント間の引き継ぎ ③git worktree、差分レビュー、ワンクリックでPR作成",
+    "usage_ideas": "長時間の作業を外出先から確認・承認するのに便利そう。接続はLAN、Tailscale、T3 Connectから選べる。"
+  }
+}
