@@ -1,0 +1,26 @@
+リポジトリ名,主要言語,概要,GitHubURL,Star増分,注目ポイント/要約,活用アイデア/関連性/所感,ライセンス,first commit日
+Thysrael/Horizon,Python,ノイズの中から重要な情報を絞り込む、個人向けのAIニュースレーダーです。,https://github.com/Thysrael/Horizon,1579,"・収集だけでなくシグナルの選別を重視
+・個人利用を想定",日々の技術ニュース確認の効率化に向いていそうです。自分の関心分野で選別の精度を試すとよさそうです。,,
+0x0funky/agent-sprite-forge,Python,2Dゲーム用のアートと、ブラウザで遊べるゲームを生成するエージェントスキル集です。,https://github.com/0x0funky/agent-sprite-forge,770,"・素材だけでなく遊べるゲームの生成まで扱う
+・AIエージェントのスキルとして提供",ゲームジャムや企画の試作で、素材と動くプロトタイプを素早く用意する使い方が考えられます。絵の統一感は実際に確かめたいところです。,,
+Panniantong/Agent-Reach,Python,AIエージェントが主要プラットフォームを閲覧・検索できるようにするCLIツールです。API利用料なしで使える点を掲げています。,https://github.com/Panniantong/Agent-Reach,1913,"・API料金をかけずに情報を扱える
+・この一覧で本日のStar増分が最多",調査系エージェントの情報収集手段に使えそうです。導入前に各プラットフォームの利用規約に沿うか確認すると安心です。,,
+sergebulaev/linkedin-skills,Python,LinkedInのコンテンツを作成・管理する、ClaudeとCodex向けのスキル集です。,https://github.com/sergebulaev/linkedin-skills,675,"・ClaudeとCodexの両方に対応
+・作成だけでなく管理も対象",下書き作成や投稿管理を効率化できそうです。公開前に人の目で文体と事実関係を確認する運用が向いています。,,
+google/or-tools,C++,Googleが公開するオペレーションズ・リサーチ(数理最適化)向けのツール群です。主にC++で書かれています。,https://github.com/google/or-tools,649,"・スケジューリングや配送経路などの組合せ最適化で知られる
+・C++のほかPythonなどからも利用可能",シフト作成、配車、資源配分などの課題に使えます。Pythonで小さなモデルから始めると取り組みやすそうです。,,
+opendatalab/MinerU,Python,PDFやOffice文書を、LLMで扱いやすいMarkdownやJSONに変換するツールです。,https://github.com/opendatalab/MinerU,963,"・PDFとOffice文書の両方に対応
+・MarkdownとJSONで出力",RAGに取り込む前処理に適していそうです。表や数式の多い資料で変換品質を確かめてから導入するとよいでしょう。,,
+google-gemini/demolab,JavaScript,Geminiモデルのデモを作るためのスキル、プロンプト、スクリプトを集めたリポジトリです。,https://github.com/google-gemini/demolab,504,"・google-gemini組織で公開
+・スキルやスクリプトも揃う",Geminiを使った試作やデモの出発点として参考になりそうです。,,
+openai/whisper,Python,大規模な弱教師ありデータで学習した、OpenAIの音声認識モデルです。,https://github.com/openai/whisper,204,"・多言語の文字起こしや英語への翻訳に対応することで知られる
+・定番プロジェクト",会議録の作成や字幕付けに活用できます。日本語音声ではモデルサイズごとの精度と速度を比べて選ぶのがおすすめです。,,
+yushui2022/Moltskin-Browser,Python,AIエージェント向けの、分離されたプロファイルを備えるアンチディテクト(指紋対策)ブラウザです。,https://github.com/yushui2022/Moltskin-Browser,227,"・プロファイルを分離して扱える
+・ブラウザ指紋による検出の回避を狙う",許可を得た自動化テストでセッションを分ける用途が考えられます。検出回避は対象サイトの規約違反や悪用につながり得るため注意が必要です。,,
+HeyPuter/everything,JavaScript,ソフトウェアをゼロから作り直し、オープンソースとして公開することを掲げるプロジェクトです。,https://github.com/HeyPuter/everything,1529,"・大きな目標を掲げる
+・本日のStar増分が大きい",改変できる代替ソフトを探す際の候補になりそうです。実装の完成度とライセンスは確認が必要です。,,
+agegr/pi-web,TypeScript,コーディングエージェント「pi」をブラウザから操作するWeb UIです。,https://github.com/agegr/pi-web,200,・piをWeb画面で扱える,ターミナルに不慣れなメンバーもpiを使いやすくなりそうです。外部公開する場合は認証やネットワーク制限の確認が必要です。,,
+lusor-ai/lusor,TypeScript,クラウド上の実機のiPhoneやAndroid端末をエージェントに提供します。,https://github.com/lusor-ai/lusor,58,"・実機を掲げる
+・iOSとAndroidの両方が対象",モバイルアプリの動作確認やUIテストをエージェントに任せる用途が考えられます。料金と入力データの扱いは確認したいところです。,,
+NVIDIA/warp,Python,GPUで高速化するシミュレーション、ロボティクス、機械学習向けのPythonフレームワークです。,https://github.com/NVIDIA/warp,230,"・Pythonの処理をGPU向けにコンパイルして実行
+・微分可能シミュレーションに対応",物理シミュレーションの高速化やロボット学習の環境づくりに役立ちそうです。,,
