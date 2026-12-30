@@ -1,0 +1,12 @@
+rank,repository,url,description,language,stars_total,forks_total,stars_period,since,language_filter,scraped_at,license,first_commit_date
+1,0x0funky/agent-sprite-forge,https://github.com/0x0funky/agent-sprite-forge,"Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",Python,13600,1107,2086,daily,all,2026-12-30T06:09:49,MIT,
+2,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,30810,5422,2508,daily,all,2026-12-30T06:09:49,Apache-2.0,
+3,Thysrael/Horizon,https://github.com/Thysrael/Horizon,"Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",Python,24078,3106,1197,daily,all,2026-12-30T06:09:49,MIT,
+4,thisnick/agent-wechat,https://github.com/thisnick/agent-wechat,"Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",Rust,5427,2215,1877,daily,all,2026-12-30T06:09:49,MIT,
+5,shinyobjectz/raea,https://github.com/shinyobjectz/raea,"Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript.",TypeScript,8215,616,295,daily,all,2026-12-30T06:09:49,FSL-1.1-ALv2,
+6,infiniflow/ragflow,https://github.com/infiniflow/ragflow,RAGFlow is an agent-native database: a RAG engine that grew into context infrastructure.,Go,96832,11874,280,daily,all,2026-12-30T06:09:49,Apache-2.0,
+7,Panniantong/Agent-Reach,https://github.com/Panniantong/Agent-Reach,"Give your AI agent eyes to see the entire internet. One CLI, zero API fees.",Python,130638,11722,1676,daily,all,2026-12-30T06:09:49,MIT,
+8,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,361229,30563,1134,daily,all,2026-12-30T06:09:49,MIT,
+9,pbakaus/impeccable,https://github.com/pbakaus/impeccable,The design vocabulary for your coding agent.,Rust,133251,8163,561,daily,all,2026-12-30T06:09:49,Apache-2.0,
+10,HeyPuter/everything,https://github.com/HeyPuter/everything,We're rebuilding and open-sourcing the world's software from scratch.,JavaScript,17989,1721,692,daily,all,2026-12-30T06:09:49,MIT,
+11,NousResearch/hermes-agent,https://github.com/NousResearch/hermes-agent,The agent that grows with you,Python,277690,63859,390,daily,all,2026-12-30T06:09:49,MIT,
