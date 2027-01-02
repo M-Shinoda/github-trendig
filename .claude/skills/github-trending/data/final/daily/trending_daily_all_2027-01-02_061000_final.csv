@@ -1,0 +1,41 @@
+リポジトリ名,主要言語,概要,GitHubURL,Star増分,注目ポイント/要約,活用アイデア/関連性/所感,ライセンス,first commit日
+physicsdolphin/nv-uefi-unlocker,Rust,OS起動前にUSBから実行し、NVIDIA GPUのTensor演算性能に対するファームウェアレベルの制限を解除することを目指すオープンソースツール。READMEではGTX 16およびRTX 20/30/40シリーズが対象で、VBIOSの書き換えは不要、電源を切ると元に戻るとされている。,https://github.com/physicsdolphin/nv-uefi-unlocker,1564,"・コミュニティ検証としてFP16/BF16/TF32で最大約2.6倍、画像・動画生成で+14〜75%などの性能向上が報告されている(独立検証ではない)
+・VBIOSフラッシュ不要で、解除はコールドブートのたびに再実行する非永続方式",ローカルでの画像・動画生成やLLM推論の性能検証用として、影響を許容できる検証機で試す用途が考えられる。非公式の制限解除のためフリーズや起動失敗のおそれがあり、多くはSecure Bootの無効化か自己署名が必要で、電力・発熱の増加やウイルス対策ソフトの検知にも注意が必要。データやBitLockerキーを事前にバックアップし、自己責任で扱うべきツール。,GPL-2.0,
+mattpocock/skills,Shell,作者自身の.agentsディレクトリから公開された、ソフトウェア開発向けのエージェントスキル集。小さく組み合わせ可能で改変しやすく、開発者がプロセスの主導権を保てることを重視し、モデルを問わず使える設計とされる。,https://github.com/mattpocock/skills,1051,"・認識のずれ、冗長な応答、壊れたコード、設計の崩れといった課題に対し、/grill-me、/tdd、/diagnosing-bugsなどのスキルを用意
+・Claude Code、Codex、GitHub Copilotではプラグインとして導入でき、他のエージェントにもskillsツールで導入可能",着手前の質問攻めで要件を固めたり、用語集やADRでエージェントとの共通語彙を整える運用に役立ちそう。丸ごと導入するより、必要なスキルを選んで自チームの流儀に合わせて改変するのがよい。,MIT,
+firecrawl/firecrawl,TypeScript,AIエージェント向けのWebデータ取得ツールで、スクレイピング結果をクリーンなMarkdownなどで返す。ローカル版の単一バイナリ、クラウド版、セルフホストの3通りで利用できる。,https://github.com/firecrawl/firecrawl,909,"・Scrape、Crawl、Map、Batch Scrapeに加え、クラウド版では検索、Interact、Agent、データ提供元ライブラリAlexandriaを利用可能
+・CLI、MCPサーバー、多言語SDKを備え、エージェントに組み込みやすい",RAG用のドキュメント収集や、調査エージェントのWeb参照基盤として活用できそう。機能はローカル版とクラウド版で異なり、AGPL-3.0が中心のため、自社サービスへの組み込み時はライセンス条件の確認が必要。,AGPL-3.0,
+t8y2/motty,Go,Go製のオープンソースのデスクトップSSHクライアントで、SSH、SFTP、ポートフォワード、リモートデスクトップ、AIアシスタントを1つのウィンドウにまとめる。macOS、Windows、Linuxに対応し、Dockerでブラウザ版も動かせる。,https://github.com/t8y2/motty,124,"・VNC/RDP、Mosh、暗号化バックアップと同期まで備えた多機能構成
+・コマンド実行を承認制にできるAIのAgentモードと、任意で有効化するMCPサーバーを搭載",サーバー運用で複数のツールを使い分けている人の統合クライアント候補になる。認証情報を扱いAIがコマンドを実行できるため注意が必要で、承認ゲートはサンドボックスではないとされており、ブラウザ版の公開範囲にも気を配りたい。,Apache-2.0,
+AlexsJones/llmfit,Rust,CPU、RAM、GPU、VRAMなどを検出し、手元のハードウェアで動くLLMを調べられるオープンソースのターミナルツール。各モデルを適合度、速度、品質、コンテキストの観点でスコア化する。,https://github.com/AlexsJones/llmfit,45,"・NVIDIA、Apple Silicon、AMD ROCm、Intelの自動検出と、メモリ使用量やtok/sの推定に対応
+・TUI、CLI、Webダッシュボード、REST APIに加え、実測ベンチマークやOllama、llama.cpp、LM Studioなどとの連携を提供",ローカルLLMを導入する前のモデル選定や、GPU増設の検討材料に使えそう。速度などは推定値を含むため、ベンチマーク機能で実測して確認するのがよく、結果を共有する場合は送信内容を確認したい。,MIT,
+OpenBMB/MiniCPM-o,Python,OpenBMBのオープンソースのオムニモーダルモデル群で、現在の中心はネイティブ全二重エージェントモデルのMiniCPM-o 5.5です。視覚言語モデルのMiniCPM-V 4.7も扱い、端末上での実行も想定しています。,https://github.com/OpenBMB/MiniCPM-o,362,"・2026年12月29日にMiniCPM-o 5.5の重み、ブログ、デプロイガイドが公開
+・ツール実行中も映像・音声の処理と会話を継続し、ユーザーの割り込みにも対応する全二重ツール呼び出し
+・vLLM、SGLang-Omni、llama.cppなど複数の推論基盤に対応し、M4 iPadでのローカル実行も可能",ツールを使えるリアルタイムの音声・映像アシスタントや、端末上で動くマルチモーダルアプリの試作に向いています。カメラやマイクの入力を常時扱う用途では、プライバシーへの配慮が必要です。,Apache-2.0,
+KeygraphHQ/shannon,TypeScript,Keygraphが開発する、WebアプリとAPI向けの自律型AIペンテストツールです。ソースコードを読んで攻撃経路を洗い出し、稼働中のアプリに実際のエクスプロイトを試して、再現できた脆弱性のみを報告します。,https://github.com/KeygraphHQ/shannon,444,"・「エクスプロイトできなければ報告しない」方針でスキャナのノイズを抑制
+・偵察から解析、攻撃、報告までを1コマンドで実行し、公式GitHub ActionやGitLab CI/CDコンポーネントも提供
+・Anthropic、OpenAI、AWS Bedrock、ローカルモデルなど利用するプロバイダを自分で選べる",ステージングや開発環境に対し、リリース前やCIで定期的に検証する使い方が考えられます。実際に状態変更や外部通信を起こすため、自身が所有するか書面で許可を得た対象に限り、本番環境は避けてください。信頼できないコードはプロンプトインジェクションの恐れがあり、レポートは人手での確認が必要です。,AGPL-3.0,
+soxoj/maigret,Python,ユーザー名だけを手がかりに多数のサイトのアカウントを調べ、人物の情報をまとめるPython製のOSINTツールです。APIキーは不要で、CLI、Web UI、Pythonライブラリとして利用できます。,https://github.com/soxoj/maigret,684,"・30,000以上のサイトに対応(既定ではトラフィック上位500件を確認)
+・見つかったユーザー名やIDを使った再帰検索と、HTML、PDF、JSON、Neo4jなど多様な出力形式
+・OpenAI互換APIで調査サマリーを作る任意の--aiモードを搭載",自分や自組織のアカウントの露出状況の棚卸しや、許可を得たペンテストの偵察に役立ちます。個人のプロファイリングやストーキングに悪用され得るため、適法かつ正当な目的に限るべきで、同名の別人による誤認にも注意が必要です。,MIT,
+google/osv-scanner,Go,OSVデータベースを使ってプロジェクトの依存関係の既知の脆弱性を調べる、Go製のスキャナです。OSV-Scalibrライブラリを基盤とし、ソースディレクトリやコンテナイメージを対象にできます。,https://github.com/google/osv-scanner,144,"・多くの言語とパッケージマネージャーに対応し、コンテナイメージやライセンスのスキャンも可能
+・ローカルDBを使うオフラインスキャンに対応
+・npmとMavenの修正版への更新を提案するガイド付き修復機能(実験的)",CIに組み込んで依存関係の脆弱性やライセンスを継続的に確認する用途に向いています。通常はパッケージ名やバージョン、ファイルハッシュなどが外部APIに送られるため、機密性が高い環境では--offlineを検討してください。ガイド付き修復は信頼できないプロジェクトでの実行にリスクがあります。,Apache-2.0,
+LadybirdBrowser/ladybird,Rust,Web標準に基づく独自エンジンを持つ、独立系のWebブラウザです。現在はアルファ段階で、一部のサイトは動作せず、クラッシュすることもあります。,https://github.com/LadybirdBrowser/ladybird,161,"・既存の主要エンジンに依存しない独自開発のブラウザエンジン
+・サイトごとに分離・サンドボックス化したレンダラープロセスを使うマルチプロセス設計
+・Linux、macOS、Windows向けのアルファビルドを提供",ブラウザエンジンの仕組みを学んだり、自分のサイトの標準準拠を別エンジンで確認したりするのに役立ちそうです。アルファ版なので、機密情報を扱う日常利用は控えるのが無難です。,BSD-2-Clause,
+unslothai/unsloth,Python,ローカル環境でAIモデルの実行とファインチューニングを行うオープンソースプロジェクト。デスクトップアプリ、Web UIのUnsloth Studio、PythonパッケージのUnsloth Coreという3つの形で提供される。,https://github.com/unslothai/unsloth,200,"・LLM、GGUF、拡散、埋め込み、音声など幅広いモデルに対応し、LoRA/QLoRAや強化学習(GRPO、DPO)による学習もできる
+・READMEでは学習が2倍高速でVRAMを70%削減できると謳っている
+・Unsloth StartによりClaude CodeやCodexなどのエージェントをローカルモデルに1コマンドで接続できる",手元のPDFやCSVからデータセットを作り、社内向けモデルをローカルで微調整する用途が考えられる。コアはApache-2.0、デスクトップとStudio UIはAGPL-3.0と分かれているため、組み込む際は対象部分の確認が必要。,"Apache-2.0, AGPL-3.0",
+huggingface/speech-to-speech,Python,オープンソースモデルで音声エージェントを構築するHugging Faceのプロジェクト。VAD、音声認識、LLM、音声合成をつなぐ構成で、APIキーやクラウドなしに手元のコンピュータ上で動かせる。,https://github.com/huggingface/speech-to-speech,195,"・各段のバックエンドをCLIフラグで差し替えられる
+・OpenAI Realtimeプロトコル(WebSocket/WebRTC)互換で、対応アプリの接続先をローカルにできる
+・READMEによると数千台のReachy Miniロボットの会話バックエンドとして本番稼働している",音声データを外部に出せない環境での対話アシスタントや、ロボット・アバターの会話機能の土台に使えそう。CIの対象はLinuxとApple SiliconのmacOSで、Windowsは互換表に含まれていない点に注意。,Apache-2.0,
+hatchet-dev/hatchet,Go,バックグラウンドタスク、AIエージェント、耐久性のあるワークフローのためのオーケストレーションエンジン。Postgresを永続化層に使い、Python、TypeScript、Go、Rubyに対応し、クラウド版とセルフホストを選べる。,https://github.com/hatchet-dev/hatchet,309,"・リトライ、cron、イベントトリガー、DAG、耐久スリープなどを一通り備える
+・優先度、レート制限、同時実行制御による公平なスケジューリングが可能
+・リアルタイムのWeb UI、OpenTelemetry、Prometheusメトリクスで可観測性を確保できる",長時間走るAIエージェント処理や、CeleryやBullMQより耐久性が欲しいジョブ基盤の候補になる。Postgresを中心に構成できるので、既にPostgresを運用しているチームは試しやすそう。,MIT,
+NVIDIA/SkillEvaluator,Python,AIエージェントのスキルやプラグインを多段階で評価するNVIDIAのオープンソースフレームワーク。静的検査や重複検出に加え、スキルの有無でエージェントのタスク結果がどう変わるかを比較して測定する。実験的プロジェクトでSLAはない。,https://github.com/NVIDIA/SkillEvaluator,177,"・品質、スキーマ、PII、ライセンス、セキュリティなどの静的検査を行える
+・Claude Code、Codex、Copilot CLIなどがスキルを読み込めるかをAPIキーなしで確認できる
+・サンドボックス(既定はDocker)での実行評価と、GitHub/GitLab向けCIテンプレートを提供する",社内で共有するスキルをマージする前の品質ゲートとしてCIに組み込むと有用そう。まずはLLMキー不要のquality-checkから始め、効果測定が必要なものだけ実行評価に回す運用が考えられる。,Apache-2.0,
+DavidHDev/react-bits,JavaScript,220以上の無料のアニメーション付きReactコンポーネントと背景を集めたオープンソースライブラリ。各コンポーネントはJavaScript/TypeScript、CSS/Tailwindの形式で提供され、ライブデモで調整できる。,https://github.com/DavidHDev/react-bits,397,"・テキストアニメーション、背景、マイクロインタラクションなどが豊富で、shadcn CLIやjsrepo、手動コピーで導入できる
+・MCP連携によりClaude CodeやCursorなどのエージェントがコンポーネントを検索・追加できる
+・背景生成やモックアップ作成など5つの無料ブラウザツールがあり、Vue、Svelte、Solid版もある",ランディングページやプロトタイプに動きのある演出を手早く加えたい場面に向く。READMEによるとライセンスはMIT + Commons Clauseなので、再配布や販売を考える場合は条件を確認したい。,MIT + Commons Clause,
